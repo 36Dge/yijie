@@ -1,0 +1,81 @@
+{
+  "environment": "local/demo_fast",
+  "checked_at": "2026-11-29T11:44:17+08:00",
+  "original_receipt_sha256": "c0a1b5f85be449a727806142df6b6a0479ad9785b3dd23bed0fa1d4b2c8cbf25",
+  "original_operation": "c43f46910c589fbda2e99738bd1628d5b9d69100daaf2578fc660a3fec8d8f26",
+  "original_root": "402c662b-cb3d-5d38-b877-93fd9ce4ecc3",
+  "status_before": "pending",
+  "revision_before": 5,
+  "balance_before": "9999993.09",
+  "first_confirmation": {
+    "points": "0.00",
+    "balance": "9999993.09",
+    "revision": 6,
+    "priced_lines": 0
+  },
+  "replayed_same_receipt": {
+    "points": "0.00",
+    "balance": "9999993.09",
+    "revision": 6
+  },
+  "daily_after_normal_restart": {
+    "account_revision": 6,
+    "current_balance": "9999993.09",
+    "turns": [
+      {
+        "posting_revision": 2,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.57",
+        "balance_after_posting": "9999999.43"
+      },
+      {
+        "posting_revision": 3,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.51",
+        "balance_after_posting": "9999998.92"
+      },
+      {
+        "posting_revision": 4,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "4.97",
+        "balance_after_posting": "9999993.95"
+      },
+      {
+        "posting_revision": 5,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.86",
+        "balance_after_posting": "9999993.09"
+      },
+      {
+        "posting_revision": 6,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.00",
+        "balance_after_posting": "9999993.09"
+      }
+    ]
+  },
+  "pending_turns": 0,
+  "total_settled_points": "6.91",
+  "ui": {
+    "original_chat": "01a22523-464d-7492-afd9-76e5b609a4cf",
+    "first_turn": "0.00",
+    "second_turn": "0.86",
+    "settings_balance": "9,999,993.09"
+  },
+  "isolated_pg_image_cases": {
+    "literal_script": "4.50",
+    "delayed_complete_script": "4.50",
+    "path_only_script": "pending",
+    "changed_command": "pending",
+    "opaque_original": "pending",
+    "replayed_completion": "no additional debit"
+  },
+  "isolated_unproven_model_502": "pending",
+  "supplier_requests_this_verification": 0,
+  "real_video_calls": 0
+}

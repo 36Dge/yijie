@@ -1,0 +1,196 @@
+{
+  "policy_version": "cny-2026-11-29",
+  "migration": "00012",
+  "scope": "local/demo_fast",
+  "supplier_business_calls_this_verification": {
+    "model": 0,
+    "web": 0,
+    "image": 0,
+    "video": 0
+  },
+  "kimi_billing_lookup": "disabled",
+  "isolated_worker_and_postgres": {
+    "after_normal_reopen": 999988190,
+    "revision": 4,
+    "turns": [
+      {
+        "balance_hundredths": 999999980,
+        "case": "Kimi model and lost Basic/Pro/Fetch",
+        "points_hundredths": 20
+      },
+      {
+        "balance_hundredths": 999999530,
+        "case": "dispatched small image",
+        "points_hundredths": 450
+      },
+      {
+        "balance_hundredths": 999988190,
+        "case": "dispatched unknown-spec video",
+        "points_hundredths": 11340
+      }
+    ]
+  },
+  "verified_cases": {
+    "hosted_search": {
+      "kimi_1000_plain_input_points": "0.20",
+      "same_input_and_one_confirmed_search_points": "0.65",
+      "unverified_search_records": 0
+    },
+    "normal_rest_single": {
+      "basic": "0.15",
+      "pro": "0.23",
+      "fetch": "0.15"
+    },
+    "connectors": {
+      "catalog_service_ids": 61,
+      "registry_and_future_native_wrapper_scenarios": 124,
+      "mixed_model_and_fetch": "0.35",
+      "pending_operations": 0,
+      "connector_fee_lines": 0
+    },
+    "script_and_small_image": {
+      "known_local": "4.50",
+      "uncorrelated_opaque": "4.60",
+      "linked_to_same_charged_call": "4.50"
+    },
+    "default_video": {
+      "width": 1280,
+      "height": 720,
+      "seconds": 5,
+      "fps": 24,
+      "tokens": 108000,
+      "points": "113.40"
+    },
+    "image_and_video_late_actual": {
+      "initial_total": "117.90",
+      "later_video_tokens": 4000,
+      "actual_video_points": "4.20",
+      "reconciled_total": "8.70"
+    },
+    "m3_input_tiers": {
+      "512000": "small",
+      "512001": "large",
+      "524288": "large",
+      "524289": "large"
+    },
+    "legacy_allocation": {
+      "source_points": "0.10",
+      "overlap_root_shares": [
+        "0.04",
+        "0.03",
+        "0.03"
+      ],
+      "no_overlap": "nearest root",
+      "idempotent_reopen": true
+    },
+    "legacy_conflict_and_child": {
+      "other_model": "0.20",
+      "child": "0.10",
+      "permanently_missing_charge": "0.00",
+      "reconciled_root": "0.30"
+    }
+  },
+  "daily_before_restart": {
+    "account_revision": 6,
+    "current_balance": "9999993.09",
+    "turns": [
+      {
+        "posting_revision": 2,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.57",
+        "balance_after_posting": "9999999.43"
+      },
+      {
+        "posting_revision": 3,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.51",
+        "balance_after_posting": "9999998.92"
+      },
+      {
+        "posting_revision": 4,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "4.97",
+        "balance_after_posting": "9999993.95"
+      },
+      {
+        "posting_revision": 5,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.86",
+        "balance_after_posting": "9999993.09"
+      },
+      {
+        "posting_revision": 6,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.00",
+        "balance_after_posting": "9999993.09"
+      }
+    ]
+  },
+  "broader_checks": {
+    "turn_credit_frontend_tests_passed": 8,
+    "openapi_lint_warnings": [
+      "Private worker request and reply are not public HTTP operations."
+    ],
+    "other_host_session_suite": "Not green. FEAT-126 evaluation lock rejects its unchanged committed runner, FEAT-134 plan projection reports assertion failures, and the concurrent StartTurnV2 test timed out. Targeted FEAT-177 tests passed."
+  },
+  "daily_after_restart": {
+    "account_revision": 6,
+    "current_balance": "9999993.09",
+    "turns": [
+      {
+        "posting_revision": 2,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.57",
+        "balance_after_posting": "9999999.43"
+      },
+      {
+        "posting_revision": 3,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.51",
+        "balance_after_posting": "9999998.92"
+      },
+      {
+        "posting_revision": 4,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "4.97",
+        "balance_after_posting": "9999993.95"
+      },
+      {
+        "posting_revision": 5,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.86",
+        "balance_after_posting": "9999993.09"
+      },
+      {
+        "posting_revision": 6,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.00",
+        "balance_after_posting": "9999993.09"
+      }
+    ],
+    "pending_operations": 0,
+    "pending_turns": 0,
+    "sum_of_root_points": "6.91",
+    "verified_installed_worker_all_five_turns": true,
+    "verified_startup_host_and_worker_hashes": {
+      "host": "ed9251986766bf06a0632ea6a834ebd54c5435124e46a441e3fa7ef00b5eba53",
+      "credits": "7c7166c98ca83a7b7a817df2dad364953693fc786e298361b943ccb5a37f40a6"
+    },
+    "matching_policy_source_records": 23,
+    "desktop_accessibility_read": {
+      "original_turn": "共消耗 0.00",
+      "adjacent_turn": "共消耗 0.86",
+      "settings": "积分余额 9,999,993.09"
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "date": "2026-11-29",
+  "feature": "FEAT-177",
+  "environment": "local demo_fast, isolated Host homes and PostgreSQL schemas, worker built from current API source, loopback model responses",
+  "supplier_business_calls": {
+    "model": 0,
+    "web": 0,
+    "image": 0,
+    "video": 0
+  },
+  "baseline": {
+    "host_commit": "bdb142a6309b6e5d71f74bfb888fbcf324fa7b1d",
+    "comparison": "Committed Host before the uncommitted FEAT-177 changes. Only the concurrent baseline test harness was given a bounded wait and normal release. The selection ran the same protocol assertions against the original implementation.",
+    "failed_before_feat177": {
+      "baseline-lock-plan-unknown": [
+        "TestFEAT126FakeProviderEval",
+        "TestFEAT134RejectsMalformedPlanSourcesWithoutInventingClearState",
+        "TestServiceTurnV2UnknownOutcomeFailsClosedUntilExplicitResume"
+      ],
+      "baseline-concurrent-authority": [
+        "TestFEAT134OversizeTraceDoesNotRejectSharedOperationsAndFailsOnlyV4Projection",
+        "TestFEAT134RejectsMissingAuthoritativeRuntimeFields",
+        "TestServiceTurnV2ConcurrentDuplicateInvokesRuntimeOnce"
+      ],
+      "baseline-extra": [
+        "TestFEAT136CommandProjectionLifecycleRedactionAndOutputs",
+        "TestFEAT136CompletedReconcilesMissingAndConflictingStart",
+        "TestFEAT136LateLifecycleAfterTurnTerminalIsIgnored",
+        "TestFEAT136ToolProjectionIsMetadataOnlyAndBounded",
+        "TestFEAT136V5GateOffDoesNotTouchLegacyOrPending",
+        "TestFEAT144LegacyWireKeepsClosedShapeAndSharedIdentity",
+        "TestServiceEmitsStableContractEventShapes"
+      ]
+    },
+    "origins": {
+      "eval_runner_change": "9e9d317",
+      "frozen_eval_runner": "5a5827e",
+      "model_operation_exclusion_and_early_replay": "a5bd6c2",
+      "native_lifecycle_and_terminal_error_mapping": "9e9d317",
+      "native_tool_display_extension": "0f719fe"
+    }
+  },
+  "concurrent_duplicate": {
+    "api_entry": "POST /v2/agent-sessions/{agent_session_id}/turns",
+    "in_flight_retry": "409 session_not_usable",
+    "changed_body_same_operation": "409 turn_operation_conflict",
+    "accepted_replay": "202 with the original turn_id",
+    "cold_simultaneous_submitters": 8,
+    "race_detector_repetitions_per_concurrency_case": 20,
+    "stress_results": {
+      "pass": 40,
+      "skip": 0,
+      "fail": 0
+    },
+    "local_model": "kimi-k3.1-pro, 1000 regular input tokens",
+    "runtime_starts": 1,
+    "loopback_model_posts": 1,
+    "postgres_sql_counts": {
+      "turns": 1,
+      "negative_postings": 1,
+      "priced_lines_with_positive_quantity": 1
+    },
+    "points": "0.20",
+    "balance_before": "10000000.00",
+    "balance_after": "9999999.80",
+    "balance_after_reopen": "9999999.80",
+    "revisions": [
+      1,
+      2,
+      2
+    ],
+    "worker_dsn_search_path": "fresh schema, migrations 00010 + 00012, removed after checks"
+  },
+  "eval": {
+    "frozen_lock_sha256": "08ec3e6b6541772dd91075c5807ac8edf171114172ba8d5e5246f4fbc60dc9b4",
+    "dataset_sha256": "523609b44fd244fff18b930c992375999276c2e0d5786efadfd8858ec623b308",
+    "current_runner_lock": {
+      "version": 2,
+      "dataset_lock_sha256": "08ec3e6b6541772dd91075c5807ac8edf171114172ba8d5e5246f4fbc60dc9b4",
+      "runner_sha256": "ea35c7e7d6e5d1398de6d7b1537e3cde45e3f71e9f489efadc0edb805f3eac0a"
+    },
+    "normal_titles_and_reasoning_cases": 200,
+    "neutral_boundary_cases": [
+      "missing",
+      "gap",
+      "invalid index",
+      "oversize"
+    ],
+    "adversarial_behavior_cases_not_run": 50
+  },
+  "tests": {
+    "session_race": {
+      "pass": 641,
+      "skip": 1,
+      "fail": 0,
+      "registered_top_level": 285,
+      "passed_top_level": 280,
+      "skipped_top_level": [
+        "TestProjectRecordedScopedSearch"
+      ],
+      "excluded_top_level": [
+        "TestFEAT126StoreDoesNotRepairDatabasePermissions",
+        "TestFEAT137TTLResponseWriteFailureDiscardsWithoutForgedTerminal",
+        "TestOpenStoreRejectsSymlinkedDatabaseAndReceiptKey",
+        "TestOpenStoreRepairsExistingDatabasePermissions"
+      ]
+    },
+    "credit_host_race": {
+      "pass": 24,
+      "skip": 0,
+      "fail": 0
+    },
+    "credit_worker_ledger_race": {
+      "pass": 3,
+      "skip": 0,
+      "fail": 0
+    },
+    "service_credit_db_integration_race": {
+      "pass": 1,
+      "skip": 0,
+      "fail": 0
+    },
+    "http_idempotency_race": {
+      "pass": 3,
+      "skip": 0,
+      "fail": 0
+    },
+    "legacy_event_projections_race": {
+      "pass": 85,
+      "skip": 0,
+      "fail": 0
+    },
+    "image_video_offline_receipts_and_specifications": {
+      "pass": 6,
+      "skip": 0,
+      "fail": 0
+    },
+    "web_billing_race": {
+      "pass": 1,
+      "skip": 0,
+      "fail": 0
+    },
+    "rust_scoped_web_gateway": 2,
+    "desktop_turn_credit_vitest": 8
+  },
+  "execution_details": {
+    "host_session_command": "go test -race -count=1 -json -skip '^Test(FEAT126StoreDoesNotRepairDatabasePermissions|OpenStoreRepairsExistingDatabasePermissions|OpenStoreRejectsSymlinkedDatabaseAndReceiptKey|FEAT137TTLResponseWriteFailureDiscardsWithoutForgedTerminal)$|^TestFEAT126StoreDirectoryAuthorityMatrixRejectsBeforeWrite$/.*/^(0755|symlink)$|^TestFEAT126FakeProviderEval$/^adversarial$|^TestTurnV2RasterImageValidationRejectsTruncationAndOversizedDimensions$/^(edge_limit|pixel_limit)$|^TestTurnV2WebPValidationChecksRIFFChunksHeadersAndDimensions$/^oversized_vp8x_canvas$|^TestServiceRejectsUnsafeTitleOutput$/^(heading|script)$' ./internal/session",
+    "expert_resource_manifest_sha256": "033689b005c2659fa625a7a8e93081ec04b2ffe7cfde67f0c293f69684874741",
+    "pinned_runtime_manifest_sha256": "181874984e35c98ddb605917afb909eb198e755637b9a516261c68ae1c6bf719",
+    "fixtures_enabled": [
+      "pinned native model-switch lifecycle with loopback HTTP",
+      "reviewed expert resource bundle and recovery",
+      "ordinary document/media samples",
+      "native cross-repository export",
+      "recorded Hangzhou Fetch turn"
+    ],
+    "safety_exclusions": [
+      "Injected adversarial title/reasoning rows and two title-injection cases",
+      "Deliberate permission changes, private path substitution and an owner-only injected response-write failure",
+      "PNG edge/pixel overflow and WebP oversized-canvas cases using altered image headers"
+    ],
+    "recording_gap": "TestProjectRecordedScopedSearch needs the original three recorded input sets (9, 20, 24 scoped calls). The complete set was unavailable. The separate Hangzhou Fetch recording and ordinary scoped gateway tests passed."
+  }
+}

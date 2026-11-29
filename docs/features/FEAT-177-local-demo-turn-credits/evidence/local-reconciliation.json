@@ -1,0 +1,169 @@
+{
+  "environment": "local / demo_fast",
+  "currency": "CNY",
+  "initial_points": "10000000.00",
+  "balance_points": "9999993.95",
+  "total_points": "6.05",
+  "tariff_cost_cny": "0.40367176",
+  "supplier_calls": {
+    "MiniMax-M3 Responses": 6,
+    "Kimi Basic": 1,
+    "Seedream": 1,
+    "Seedance": 0
+  },
+  "real_model_receipts": [
+    {
+      "ordinal": 1,
+      "input_tokens": 18135,
+      "cached_tokens": 128,
+      "output_tokens": 17
+    },
+    {
+      "ordinal": 2,
+      "input_tokens": 18256,
+      "cached_tokens": 18048,
+      "output_tokens": 322
+    },
+    {
+      "ordinal": 3,
+      "input_tokens": 18778,
+      "cached_tokens": 18176,
+      "output_tokens": 494
+    },
+    {
+      "ordinal": 4,
+      "input_tokens": 19384,
+      "cached_tokens": 18688,
+      "output_tokens": 397
+    },
+    {
+      "ordinal": 5,
+      "input_tokens": 19856,
+      "cached_tokens": 19328,
+      "output_tokens": 81
+    },
+    {
+      "ordinal": 6,
+      "input_tokens": 20011,
+      "cached_tokens": 19840,
+      "output_tokens": 77
+    }
+  ],
+  "turns": [
+    {
+      "receipt_version": 2,
+      "status": "settled",
+      "unconfirmed_calls": 0,
+      "supplier_cost_cny": "0.03801126",
+      "points": "0.57",
+      "lines": [
+        {
+          "meter": "minimax.m3.standard.small.cached",
+          "quantity": 128,
+          "unit_nano_cny": 420,
+          "base_cny": "0.00005376",
+          "user_cny": "0.000",
+          "points": "0.00"
+        },
+        {
+          "meter": "minimax.m3.standard.small.input",
+          "quantity": 18007,
+          "unit_nano_cny": 2100,
+          "base_cny": "0.0378147",
+          "user_cny": "0.057",
+          "points": "0.57"
+        },
+        {
+          "meter": "minimax.m3.standard.small.output",
+          "quantity": 17,
+          "unit_nano_cny": 8400,
+          "base_cny": "0.0001428",
+          "user_cny": "0.000",
+          "points": "0.00"
+        }
+      ]
+    },
+    {
+      "receipt_version": 3,
+      "status": "settled",
+      "unconfirmed_calls": 0,
+      "supplier_cost_cny": "0.03376948",
+      "points": "0.51",
+      "lines": [
+        {
+          "meter": "kimi.web.basic",
+          "quantity": 1,
+          "unit_nano_cny": 10000000,
+          "base_cny": "0.01",
+          "user_cny": "0.015",
+          "points": "0.15"
+        },
+        {
+          "meter": "minimax.m3.standard.small.cached",
+          "quantity": 36224,
+          "unit_nano_cny": 420,
+          "base_cny": "0.01521408",
+          "user_cny": "0.023",
+          "points": "0.23"
+        },
+        {
+          "meter": "minimax.m3.standard.small.input",
+          "quantity": 810,
+          "unit_nano_cny": 2100,
+          "base_cny": "0.001701",
+          "user_cny": "0.003",
+          "points": "0.03"
+        },
+        {
+          "meter": "minimax.m3.standard.small.output",
+          "quantity": 816,
+          "unit_nano_cny": 8400,
+          "base_cny": "0.0068544",
+          "user_cny": "0.010",
+          "points": "0.10"
+        }
+      ]
+    },
+    {
+      "receipt_version": 4,
+      "status": "settled",
+      "unconfirmed_calls": 0,
+      "supplier_cost_cny": "0.33189102",
+      "points": "4.97",
+      "lines": [
+        {
+          "meter": "ark.seedream5.output.small",
+          "quantity": 1,
+          "unit_nano_cny": 300000000,
+          "base_cny": "0.3",
+          "user_cny": "0.450",
+          "points": "4.50"
+        },
+        {
+          "meter": "minimax.m3.standard.small.cached",
+          "quantity": 57856,
+          "unit_nano_cny": 420,
+          "base_cny": "0.02429952",
+          "user_cny": "0.036",
+          "points": "0.36"
+        },
+        {
+          "meter": "minimax.m3.standard.small.input",
+          "quantity": 1395,
+          "unit_nano_cny": 2100,
+          "base_cny": "0.0029295",
+          "user_cny": "0.004",
+          "points": "0.04"
+        },
+        {
+          "meter": "minimax.m3.standard.small.output",
+          "quantity": 555,
+          "unit_nano_cny": 8400,
+          "base_cny": "0.004662",
+          "user_cny": "0.007",
+          "points": "0.07"
+        }
+      ]
+    }
+  ]
+}

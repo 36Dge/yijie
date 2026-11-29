@@ -1,0 +1,175 @@
+{
+  "profile": "local/demo_fast",
+  "observed_at": "2026-11-29T10:46:19+08:00",
+  "migration": {
+    "before": 10,
+    "after": 11,
+    "provider_billable_nullable": true,
+    "balance_before_and_after": "9999993.95"
+  },
+  "daily_account": {
+    "account_revision": 5,
+    "current_balance": "9999993.09",
+    "turns": [
+      {
+        "posting_revision": 2,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.57",
+        "balance_after_posting": "9999999.43"
+      },
+      {
+        "posting_revision": 3,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "0.51",
+        "balance_after_posting": "9999998.92"
+      },
+      {
+        "posting_revision": 4,
+        "native_host_turn_read": false,
+        "state": "settled",
+        "points": "4.97",
+        "balance_after_posting": "9999993.95"
+      },
+      {
+        "posting_revision": 5,
+        "native_host_turn_read": true,
+        "state": "settled",
+        "points": "0.86",
+        "balance_after_posting": "9999993.09"
+      },
+      {
+        "posting_revision": null,
+        "native_host_turn_read": true,
+        "state": "pending",
+        "points": null,
+        "balance_after_posting": null
+      }
+    ]
+  },
+  "daily_settled_points": "6.91",
+  "fetch_turn": {
+    "ui_result": "Example Domains",
+    "ui_footer": "0.86",
+    "ui_balance": "9999993.09",
+    "supplier_billable": true,
+    "lines": [
+      {
+        "meter": "kimi.web.fetch",
+        "quantity": 1,
+        "unit_nano_cny": 10000000,
+        "base_cny": "0.01",
+        "user_cny": "0.015",
+        "points": "0.15"
+      },
+      {
+        "meter": "minimax.m3.standard.small.cached",
+        "quantity": 18375,
+        "unit_nano_cny": 420,
+        "base_cny": "0.0077175",
+        "user_cny": "0.012",
+        "points": "0.12"
+      },
+      {
+        "meter": "minimax.m3.standard.small.input",
+        "quantity": 18299,
+        "unit_nano_cny": 2100,
+        "base_cny": "0.0384279",
+        "user_cny": "0.058",
+        "points": "0.58"
+      },
+      {
+        "meter": "minimax.m3.standard.small.output",
+        "quantity": 93,
+        "unit_nano_cny": 8400,
+        "base_cny": "0.0007812",
+        "user_cny": "0.001",
+        "points": "0.01"
+      }
+    ],
+    "model_usage": [
+      {
+        "input": 18191,
+        "cached": 184,
+        "output": 77
+      },
+      {
+        "input": 18483,
+        "cached": 18191,
+        "output": 16
+      }
+    ],
+    "cost_cny": "0.0569266"
+  },
+  "pending_verification_turn": {
+    "provider_forwarded": false,
+    "reason": "NameError on MODEL_CAP in the local acceptance budget check, before the reservation and before HTTPSConnection to MiniMax",
+    "failed_peer_sha256": "6f6a6b3582192432bba373dee6810bd7085c833349beff3cc5c43e46cf831f91",
+    "reservation_file_existed_at_failure": false,
+    "host_response": 502,
+    "durable_supplier_receipt": false
+  },
+  "separate_real_kimi": [
+    {
+      "effort": "high",
+      "http_status": 200,
+      "model": "kimi-k3.1-pro",
+      "input": 90,
+      "cached": 0,
+      "write": 0,
+      "output": 35,
+      "points": "0.06",
+      "tariff_cost_cny": "0.00355"
+    },
+    {
+      "effort": "max",
+      "http_status": 200,
+      "model": "kimi-k3.1-pro",
+      "input": 89,
+      "cached": 0,
+      "write": 0,
+      "output": 41,
+      "points": "0.06",
+      "tariff_cost_cny": "0.003945"
+    }
+  ],
+  "authorized_cost_cny": "8.00",
+  "observed_provider_cost_at_tariffs_cny": "0.46809336",
+  "real_video_calls": 0,
+  "isolated_pg": {
+    "mixed_points": "4.93",
+    "legacy_recovery_points": "0.15",
+    "connector_only_points": "0.00",
+    "final_balance": "9999994.92",
+    "web_three_successes_points": "0.53",
+    "free_aliases": 6,
+    "missing_web_receipt_state": "pending",
+    "catalog_classification": {
+      "registered_services": 61,
+      "unlisted_service": 1,
+      "native_connector_calls_replayed": 124,
+      "supplier_connector_business_calls": 0,
+      "credit_operations": 3,
+      "priced_lines": 2,
+      "connector_lines": 0,
+      "pending": 0,
+      "model_plus_fetch_points": "0.35",
+      "balance": "9999999.65"
+    }
+  },
+  "final_standard_restart": {
+    "health": "ready",
+    "wallet_revision": 5,
+    "previous_pending_state": "pending",
+    "fetch_points": "0.86",
+    "wallet_points": "9999993.09",
+    "grant_rows": 1,
+    "settled_turns": 4,
+    "pending_turns": 1,
+    "media_credential_ready": true,
+    "media_credential_check_supplier_requests": 0,
+    "verification_peer_closed": true,
+    "receipt_and_popover_visible": true
+  }
+}

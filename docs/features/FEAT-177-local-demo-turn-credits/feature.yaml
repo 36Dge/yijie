@@ -1,0 +1,205 @@
+schema_version: 3
+delivery_profile: demo_fast
+exposure: local
+
+feature:
+  id: FEAT-177
+  slug: local-demo-turn-credits
+  title: 对话积分消耗与本地 Demo 余额
+  status: active
+  created_at: '2026-11-28'
+  requirement_owner: 段成威
+  technical_owner: 段成威
+  reviewer: 段成威
+  release_owner: 段成威
+
+documentation_task:
+  contract_impact: additive
+  technical_design_status: implemented_local
+  validation_record: 10-settlement-exceptions.md
+  confirmed_pricing_example: 易界出资、官方价 2 元的服务扣 30.00 积分。官方小档图 0.30 元即便合同价为 0.24 元，一张仍扣 4.50 积分。
+  receipt_audit: 03-receipt-audit.md
+  proposed_defaults:
+    - 同轮同价项先汇总，齐备后整轮原子扣账。
+    - 本地额度用于统计，允许记录真实负余额，不以余额拦截对话。
+    - 从启用后的新轮次计量，旧轮次不追扣。
+
+billing:
+  currency: CNY
+  initial_grant_points: '10000000.00'
+  cost_owner: yijie_funded_service_account
+  price_basis: official_cny_tariff_at_dispatch
+  excluded_entry_fees: [connectors, skills, experts]
+  user_authorized_third_party_charges: excluded
+  cost_formula: actual_quantity / quoted_unit_count * official_cny_per_quoted_unit
+  customer_price_multiplier: '1.5'
+  customer_price_cny_scale: 3
+  points_per_cny: '10'
+  turn_points_scale: 2
+  rounding: ROUND_HALF_UP
+  round_per: [root_turn, provider, service, model_or_tool, meter, tariff_tier, quote_unit, price_version]
+  balance_unit: hundredth_of_a_point
+  policy_version: cny-2026-11-29
+  policy_migration: '00012'
+  exceptions:
+    kimi_billing_lookup: disabled
+    hosted_search: count_unique_confirmed_execution_ids
+    lost_builtin_web_post: waive_without_supplier_lookup
+    dispatched_media_without_final_usage: price_original_request_specification
+    unknown_video_spec: {resolution: 720p, width: 1280, height: 720, seconds: 5, fps: 24, tokens: 108000, points: '113.40'}
+    m3_high_tier_min_input_tokens: 512001
+    opaque_native_command: {points: '0.10', waive_if: charged_physical_call_linked_to_same_turn}
+    historical_child: {scope: same_demo_account, recipients: overlapping_roots_or_nearest, remainder_order: [start_time, root_id]}
+    permanently_disputed_legacy_operation: waive_only_that_component
+  arithmetic_examples:
+    confirmed_single_call:
+      quantity: 1
+      quoted_unit_count: 1
+      quoted_price_cny: '2.000'
+      expected_customer_cny: '3.000'
+      expected_points: '30.00'
+    mixed_turn:
+      tariff_kind: synthetic_example
+      columns: [meter, quantity, quoted_unit_count, quoted_price_cny, expected_customer_cny, expected_points]
+      rows:
+        - [model_input_tokens, 615, 10000, '2.000', '0.185', '1.85']
+        - [model_output_tokens, 907, 10000, '2.000', '0.272', '2.72']
+        - [billed_images, 1, 1, '0.500', '0.750', '7.50']
+        - [billed_video_tokens, 4000, 10000, '1.000', '0.600', '6.00']
+        - [billed_searches, 1, 1, '0.250', '0.375', '3.75']
+      expected_turn_points: '21.82'
+      expected_balance_points: '9999978.18'
+
+scope:
+  risk_level: medium
+  data_classification: restricted
+  contract_impact: additive
+  database_change: expand
+  persistence_change: durable
+  runtime_change: none # 复用原生 Responses 与工具生命周期，业务采集位于已有供应商适配边界。
+  auth_permission_change: none
+  user_workflow_change: user_visible
+  ui_change: interactive
+  ai_behavior_change: none
+repositories: [yijie, yijie-contracts, yijie-codex, yijie-agent-host, yijie-connectors, yijie-api, yijie-desktop, yijie-infra]
+timebox:
+  target_hours: 12
+  hard_stop_hours: 16
+  no_progress_minutes: 30
+  same_blocker_minutes: 90
+  non_core_limit_minutes: 120
+  core_blocker_minutes: 240
+
+product_ux:
+  status: PASS
+  primary_user: 使用固定本地 Demo 身份的易界桌面用户
+  problem: 用户无法核对一轮对话所用各项服务的成本和剩余额度。
+  user_outcome: 回答末尾显示本轮已结算积分，侧栏设置浮层显示同一账户的当前余额。
+  in_scope:
+    - 易界出资的服务按真实计费用量与官方人民币价结算。所有连接器、技能与专家自身免费，用户自付服务免计。
+    - 同一启动环境内固定 Demo 身份的一次性赠额、持久余额及轮次扣账。
+    - 模型左侧的轮末统计及仅有头像和余额的只读浮层。
+  out_of_scope: [生产身份与多用户隔离, 充值与现金支付, 历史费用追扣, 用户可操作的账单或头像设置]
+  main_flow:
+    - 通过原入口免登录绑定本地身份，首次获得一千万积分。
+    - 发送一轮，按原始请求、工具回执和价格版本归集所有关联调用。
+    - 整轮结算后，在模型左侧核对消耗，点击底部设置查看刷新后的余额。
+  visual_direction: 沿用回答元数据和侧栏齿轮。浮层上方为本地头像，下方左对齐余额标签、右对齐数字。
+  ui_states:
+    idle: 新聊天尚无轮次统计，设置展示当前账户余额。
+    loading: 回答生成期间采用原进度，浮层余额读取中显示读取中。
+    success: 已结算轮次展示固定两位积分，已打开的浮层刷新余额。
+    empty: 经证实的零消费显示 0.00，计量前的旧轮次隐藏积分项。
+    error: 未决回执或无价显示积分待结算，读取错误显示暂不可用。
+    retry: 按原键补交事实、重读快照，不重新派发供应商调用。
+    cancel: 原生停止后保留已发生的费用，迟到回执中的费用仍归原轮。
+
+must_acceptance:
+  - id: AC-001
+    statement: 仅固定本地 Demo 身份获得一笔 10000000.00 的授予。
+    verification: 首启、重复绑定、正常重启、切换会话与非 Demo 入口对照。
+    status: PASS
+  - id: AC-002
+    statement: 易界承担费用的底层服务按官方单位及实际回执归入原轮。连接器、技能、专家入口及用户自付的第三方调用免计。
+    verification: 启用模型、托管及内置网页、真实图片历史、视频本地回执、连接器免计、命令去重和历史子任务分摊均已逐项核对。
+    status: PASS
+  - id: AC-003
+    statement: 易界出资的服务按官方人民币价计算成本并上浮 50%，买单价保留三位，按十倍积分换算，轮总额保留两位。
+    verification: 复算 30.00 和 21.82 两例，并检查缓存、半厘、汇总顺序及调价。
+    status: PASS
+  - id: AC-004
+    statement: 并发轮次各自结算，相同计费事实重放时只扣一次。
+    verification: 双会话并发结算、重复回执、相同用量的独立请求与正常重开后对账。
+    status: PASS
+  - id: AC-005
+    statement: 已知零费用、已发生费用与待结算分别处理，迟到的事实归原轮。
+    verification: 审批前正常拒绝、已调用后停止、视频稍后完成、缺价后补齐。
+    status: PASS
+  - id: AC-006
+    statement: 每轮在模型标识左侧显示一次消耗，旧轮次没有虚构金额。
+    verification: 多段回复、无正文停止、首次展示、重开历史及窄窗口核对。
+    status: PASS
+  - id: AC-007
+    statement: 底部设置弹出仅含头像与实时已结算余额的只读浮层。
+    verification: 展开与收起侧栏、点击展示项、并行结算、键盘及关闭交互。
+    status: PASS
+  - id: AC-008
+    statement: 余额等于授予减累计扣账，删除聊天和余额穿零均保留实际消耗。
+    verification: 在一次性账务样例核对跨零和会话清理后账户金额。
+    status: PASS
+
+contract:
+  impact: additive
+  authority: 固定 Runtime 的 canonical 协议、yijie-contracts 本机与内部源契约、供应商官方人民币价目与计费回执。
+  source_first_plan: 先定独立版本通道、读接口和幂等语义。原生若需最小投影先产出候选，生成兼容投影后接入执行侧、API、Native 和 Vue。
+  status: PASS
+  checks:
+    - {repository: yijie-contracts, command: node scripts/generate-turn-credits.mjs --check --sync, status: PASS, exit_code: 0}
+    - {repository: yijie-contracts, command: pnpm exec redocly lint openapi/turn-credits/turn-credits.yaml, status: PASS, exit_code: 0}
+external_authorizations:
+  paid_calls: {allowed: true, max_actions: 16, approved_by: 段成威, approved_at: '2026-11-29T00:25:59+08:00', timestamp_basis: 授权登记时间, max_cny: 8, permitted_services: [文字, 搜索, 图片], excluded_services: [视频], approval_source: 本聊天本轮用户明确回复}
+  destructive_operations: {allowed: false, max_actions: 0, approved_by: 'N/A', approved_at: 'N/A'}
+  production_writes: {allowed: false, max_actions: 0, approved_by: 'N/A', approved_at: 'N/A'}
+implementation:
+  status: complete
+  real_entrypoint: yijie-desktop 的 pnpm client:dev 或同源易界.app
+  mock_only: false
+verification:
+  status: partial
+  verified_at: '2026-11-29T17:00:32+08:00'
+  requested_local_demo: PASS
+  exception_policy_result: PASS
+  broader_host_session_suite: FAIL
+  overall_d4: 本地 Demo 专项已通过。M3 输入从 512001 起用高档。00012 后原轮 0.00、余额 9999993.09，未决操作为零。Host 会话包扩展回归仍有非积分用例失败。
+  startup: {status: PASS, command_or_steps: 标准本机启动器 start-ui 正常打开同源易界.app, environment: local / demo_fast, actual_result: 原生直达且 Host 健康和就绪均为 HTTP 200。}
+  real_smoke: {status: PASS, command_or_steps: 发送文字、搜索、生成图片并读取实际轮末与浮层, environment: 本地 Demo 与真实 MiniMax / Kimi / Seedream, actual_result: 日常账户四轮扣 0.57、0.51、4.97、0.86，共 6.91，余额为 9999993.09。预算校验器外发前失败的原轮已凭原操作的未派发确认结算 0.00。版本 6，未决轮次为零。}
+  representative_failure: {status: PASS, command_or_steps: 媒体凭据在供应商派发前被拒绝，经系统授权后重新发送, environment: 同一本地身份、正常应用与 macOS 钥匙串, actual_result: 首次生图费用为零，恢复后生成一张图并归入新轮。}
+  focused_checks:
+    - {repository: yijie-agent-host, command: 隔离工作进程回放托管搜索、旧命令与子任务，重开核对, status: PASS, exit_code: 0}
+    - {repository: yijie-desktop, command: pnpm exec vitest run tests/turn-credits.test.ts, status: PASS, exit_code: 0}
+    - {repository: yijie-agent-host, command: 隔离 PostgreSQL 的 TestLocalScriptWithImage 与 TestBareGatewayErrorStaysPending, status: PASS, exit_code: 0}
+    - {repository: yijie-api, command: go test -count=1 ./internal/modules/turncredits（指定隔离本机 PG）, status: PASS, exit_code: 0}
+    - {repository: yijie-agent-host, command: go test ./internal/turncredits 及定向媒体样例, status: PASS, exit_code: 0}
+    - {repository: yijie-desktop, command: pnpm exec vue-tsc --noEmit -p tsconfig.json 及积分相关 Vitest, status: PASS, exit_code: 0}
+  artifacts: [04-local-validation.md, 06-enabled-billing-audit.md, evidence/local-reconciliation.json, evidence/resumed-reconciliation.json, evidence/round-credits.png, evidence/balance-popover.png, evidence/new-fetch-footer.png, evidence/reopened-balance.png, 10-settlement-exceptions.md, evidence/settlement-exceptions.json, 09-local-script-and-zero-settlement.md, evidence/local-validation-zero-receipt.json, evidence/local-script-and-zero-settlement.json, evidence/original-zero-after-reopen.png, evidence/balance-after-zero-receipt.png]
+  diff_review: {status: PASS, summary: 已核对涉及的仓库和原有选品工作区修改。固定 Runtime 无修改。}
+  known_limitations:
+    - 所有用户授权的连接器均不计分。易界自付的模型或内置工具如缺可信用量、适用档位、异步终态或原轮归属，则保留待结算。
+    - MiniMax M3、Kimi K3.1 Pro High 和 Max 均有真实文字回执，Kimi Basic、Fetch 及 Seedream 已真实验证。Pro 的复用和计价使用隔离 PostgreSQL 与网关用例验证。
+    - 真实视频按用户指定排除，本地验证成功任务的 Token、原轮归属及重复查询去重。
+
+public_readiness:
+  required: false
+  status: not_applicable
+  checks: []
+  external_smoke: {status: NOT RUN, command_or_steps: 本机私有范围, actual_result: 不适用}
+documents:
+  brief: 00-feature-brief.md
+  delivery_log: 01-delivery-log.md
+  verification: 02-verification.md
+  receipt_audit: 03-receipt-audit.md
+  local_validation: 04-local-validation.md
+  enabled_audit: 06-enabled-billing-audit.md
+  pricing_audit: 08-billing-units-and-cost-ownership-audit.md
+  local_zero_settlement: 09-local-script-and-zero-settlement.md
+  settlement_exceptions: 10-settlement-exceptions.md

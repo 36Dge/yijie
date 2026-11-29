@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "kind": "model_local_validation_not_dispatched",
+  "provenance": "retrospective_operator_confirmation",
+  "demo_scope": "2f0a3185-33a0-5d09-a99c-355a8394e412",
+  "root_turn": "402c662b-cb3d-5d38-b877-93fd9ce4ecc3",
+  "operation": "c43f46910c589fbda2e99738bd1628d5b9d69100daaf2578fc660a3fec8d8f26",
+  "tariff_version": "cny-2026-11-28",
+  "supplier": "minimax",
+  "supplier_dispatch_count": 0,
+  "quantities": [],
+  "native": {
+    "thread": "01a22523-4681-7e52-9fe5-d7f4c0842140",
+    "turn": "01a22523-46d6-7e92-9da7-5e85b524cee9",
+    "coverage_operation": "3e4a7aa71ec6dd72f321630299ee3ffaa911703ba76c4f32f64f1bc7835c6db3",
+    "observations_utc": {
+      "task_started": "2026-11-29T02:29:58.618Z",
+      "error": "2026-11-29T02:29:58.715Z",
+      "task_complete": "2026-11-29T02:29:58.716Z"
+    },
+    "error_record_sha256": "8c32b5a4c03f55142599662d2e72e485fa34a53f889a7bb80a28da64b6dab306"
+  },
+  "local_verifier": {
+    "route": "http://127.0.0.1:18083/v1/responses",
+    "source_sha256": "6f6a6b3582192432bba373dee6810bd7085c833349beff3cc5c43e46cf831f91",
+    "witness_sha256": "0eb1a950b78bddb3764d7cc107a10c733150b0a8db15a9c68af6868e672da66c",
+    "failure": "MODEL_CAP undefined before recording a reservation or performing upstream HTTP",
+    "budget_check_line": 38,
+    "reservation_line": 41,
+    "supplier_send_line": 46,
+    "reservation_recorded": false
+  },
+  "correlation": "verified native turn and coverage key; exactly one other original operation; recorder had no supplier receipt for that model attempt"
+}
