@@ -1,0 +1,810 @@
+schema_version: 3
+delivery_profile: production_hardened
+exposure: local
+feature:
+  id: FEAT-178
+  slug: local-sms-login-personal-workspace
+  title: 本地手机号登录与个人工作空间
+  status: in_progress
+  created_at: 2026-11-30
+  requirement_owner: 段成威
+  technical_owner: 段成威
+  reviewer: 段成威
+  release_owner: 段成威
+scope:
+  risk_level: high
+  data_classification: restricted
+  contract_impact: additive
+  database_change: expand
+  persistence_change: replay
+  runtime_change: platform
+  auth_permission_change: both
+  user_workflow_change: user_visible
+  ui_change: interactive
+  ai_behavior_change: none
+repositories:
+  - yijie
+  - yijie-desktop
+  - yijie-api
+  - yijie-infra
+  - yijie-contracts
+  - yijie-agent-host
+immutable_references:
+  baseline_commits:
+    - repository: yijie
+      full_sha: 986a906655b473c454bf41c8acb16b770ebfb18a
+    - repository: yijie-desktop
+      full_sha: 5ba621d4f575a3964b4d55d50e94732bc720eb8b
+    - repository: yijie-api
+      full_sha: a683969a2ef04810ee8f3cf22d25e080f3053549
+    - repository: yijie-infra
+      full_sha: 1e9a7a91694cedad0031b7fe2842298ea96c15ea
+    - repository: yijie-contracts
+      full_sha: d5985f3abc3e76d0e51a96c0fc2223923a529bae
+    - repository: yijie-agent-host
+      full_sha: afe0d9e6310af2dc12aa9efa6d22d0bee41d6e3d
+  contracts:
+    - id: personal-accounts
+      version: 0.1.0
+      full_commit: 71beb21a50b850803e9f7bb72e18ec9a54bc1727
+      digest: f3bbc8fd72624955e36e7adc27194824d25197a183a45ad314eb6f7048b35d11
+      generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
+    - id: personal-execution
+      version: 0.1.0
+      full_commit: 71beb21a50b850803e9f7bb72e18ec9a54bc1727
+      digest: 8390ec6d16cd34ce5e0021244ac64b5f59dc71adc5b74ba0eaa17350a25c08e5
+      generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
+    - id: personal-sms
+      version: 0.1.0
+      full_commit: 71beb21a50b850803e9f7bb72e18ec9a54bc1727
+      digest: 677d502ad2912d6a4fb3e5fcf924f489a29f69669c186b1c80d82ec515248116
+      generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
+  fixtures: []
+  release_artifacts: []
+gates:
+  G0_intake: pass
+  G1_design_ready: pass
+  G2_implementation_ready: pass
+  G2A_contract_ready: pass
+  G2V_vertical_feasibility: blocked
+  G4_code_complete: pending
+  G5_production_ready: pending
+  G6_delivery_complete: pending
+gate_reasons:
+  G2A: 新增开户、对话发送受理、账号余额与受信结算绑定，需要先形成不可变契约。
+  G2V: 已恢复实施。账号客户端继续使用受保护钥匙串，签名预检缺少有效开发身份和匹配描述文件；短信配置工具独立使用登录钥匙串。
+execution_pause:
+  requested_by: 需求方
+  resumed_on: '2026-11-30'
+  historical_record: 13-execution-paused.md
+  paused_at: '2026-11-30T15:31:31+08:00'
+  resume_on: 需求方明确指示恢复
+  checkpoint: G2V
+  preflight:
+    command: python3 -B scripts/qualify-feat178.py --vertical
+    outcome: platform_failure
+    exit_code: 3
+    keychain_osstatus: -34018
+  actual_sms_sent: 0
+  actual_personal_workspaces: 0
+  live_ab_acceptance: NOT RUN
+  local_services: stopped
+  data_volumes: retained
+independent_verification:
+  date: '2026-11-30'
+  source: 14-independent-verification.md
+  local_candidate_commits:
+    yijie-contracts: 71beb21a50b850803e9f7bb72e18ec9a54bc1727
+    yijie-api: 8077956409482c5542a88bb337e73c4000888951
+    yijie-infra: f07ae0e04d57014e91cedd853e33c648003f50c6
+    yijie-agent-host: 88499648c1190222bb8dc6a3a41d18abdae317cc
+    yijie-desktop: 745c6d508bc45f5f33e11c955c2374affc5d1dbe
+  component_cases_passed: [TCONF-01, TCONF-02, TCONF-03, TCONF-04, TCONF-05, TCONF-06]
+  sms_configuration: saved_and_read_by_fresh_process
+  live_sms_sent: 0
+  live_personal_workspaces: 0
+  real_model_turns: 0
+  live_ab_acceptance: NOT RUN
+  vertical_preflight_exit: 3
+temporal_contract_matrix:
+  required: true
+  applicability_reason: 挑战、开户赠分、切换、发送受理与结算均涉及跨进程的持久结果及重试。
+  exception:
+    owner: N/A
+    approved_at: N/A
+    reason: N/A
+  phases:
+    producer:
+      status: required
+      reason: OIDC 验证方、开户 API、持有业务授权的 Native 或 Host 生成事实。
+    persistence:
+      status: required
+      reason: 挑战代、账户映射、奖励流水、发送受理记录及计费回执持久提交。
+    notification:
+      status: required
+      reason: UI 只消费已提交结果与当前登录代的事件。
+    replay:
+      status: required
+      reason: 开户奖励、发送受理与计费回执按原账号幂等重放。
+    terminal:
+      status: required
+      reason: 成功、拒绝、过期、取消或已结算分别有明确终态。
+    cleanup:
+      status: required
+      reason: 关闭旧上下文、清除短期挑战并保留原账号持久记录。
+  phase_exceptions: {}
+  scenarios:
+    - id: FLOW-OTP
+      ordered_phases:
+        - producer
+        - persistence
+        - notification
+        - terminal
+        - cleanup
+    - id: FLOW-OPEN
+      ordered_phases:
+        - producer
+        - persistence
+        - notification
+        - terminal
+        - cleanup
+    - id: FLOW-SWITCH
+      ordered_phases:
+        - persistence
+        - replay
+        - notification
+        - terminal
+        - cleanup
+    - id: FLOW-SEND
+      ordered_phases:
+        - producer
+        - persistence
+        - notification
+        - terminal
+        - cleanup
+    - id: FLOW-CREDIT
+      ordered_phases:
+        - persistence
+        - replay
+        - notification
+        - terminal
+        - cleanup
+  invariants:
+    - id: TINV-01
+      statement: 短信验证决定身份，发码不产生业务账号。
+      scenario_ids:
+        - FLOW-OTP
+      slice_ids:
+        - S1
+      executable_tests:
+        - TCONF-01
+    - id: TINV-02
+      statement: 首次开户原子提交个人空间、账本及唯一一笔 30.00 积分的奖励流水。
+      scenario_ids:
+        - FLOW-OPEN
+      slice_ids:
+        - S2
+      executable_tests:
+        - TCONF-02
+    - id: TINV-03
+      statement: 切换登录代后旧上下文和旧资源仅能由原账号重新授权。
+      scenario_ids:
+        - FLOW-SWITCH
+      slice_ids:
+        - S3
+      executable_tests:
+        - TCONF-03
+    - id: TINV-04
+      statement: 费用归属固定，相同原始事实重放增量为零，新有效事实只调整原账本的差额。
+      scenario_ids:
+        - FLOW-CREDIT
+      slice_ids:
+        - S4
+      executable_tests:
+        - TCONF-04
+    - id: TINV-05
+      statement: 每个新轮次须在已结算余额大于 0 时受理，按实际消耗结算可产生负余额。
+      scenario_ids:
+        - FLOW-SEND
+        - FLOW-CREDIT
+      slice_ids:
+        - S4
+      executable_tests:
+        - TCONF-05
+    - id: TINV-06
+      statement: 同一发送的 API 受理和 Runtime 执行分别取证，可能已派发时禁止自动重发。
+      scenario_ids:
+        - FLOW-SEND
+        - FLOW-CREDIT
+      slice_ids:
+        - S4
+      executable_tests:
+        - TCONF-06
+  executable_tests:
+    - id: TCONF-01
+      required: true
+      repository: yijie-infra
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-01
+      slice_id: S1
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: 持久发码限额、双时钟、登录尝试与单次消费
+      planned_entry: 06-test-plan.md / TCONF-01（实现后记录实际执行命令）
+    - id: TCONF-02
+      required: true
+      repository: yijie-api
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-02
+      slice_id: S2
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: API 同身份并发开户、首次奖励唯一及合法重试
+      planned_entry: 06-test-plan.md / TCONF-02（实现后记录实际执行命令）
+    - id: TCONF-03
+      required: true
+      repository: yijie-desktop
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-03
+      slice_id: S3
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: 同机 A→B→A 的资源、事件与任务可见性
+      planned_entry: 06-test-plan.md / TCONF-03（实现后记录实际执行命令）
+    - id: TCONF-04
+      required: true
+      repository: yijie-agent-host
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-04
+      slice_id: S4
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: 两账户回执、有效差额与待送队列恢复
+      planned_entry: 06-test-plan.md / TCONF-04（实现后记录实际执行命令）
+    - id: TCONF-05
+      required: true
+      repository: yijie-api
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-05
+      slice_id: S4
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: 发送前余额边界、跨零结算与积分不足弹窗
+      planned_entry: 06-test-plan.md / TCONF-05（实现后记录实际执行命令）
+    - id: TCONF-06
+      required: true
+      repository: yijie-agent-host
+      command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-06
+      slice_id: S4
+      status: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      commits: []
+      evidence_ref: NOT RUN
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+      name: 受理原子性、跨去重窗口恢复及派发结果未知
+      planned_entry: 06-test-plan.md / TCONF-06（实施后登记实际命令）
+vertical_feasibility:
+  required: true
+  applicability_reason: 单个受控账号需要贯通真实短信、开户、Native 权限、一次受理与正常退出。完整 A/B 和余额边界在正式切片验收。
+  exception:
+    owner: N/A
+    approved_at: N/A
+    reason: N/A
+  harness_id: H-VERTICAL-001
+  participating_repositories:
+    - yijie-desktop
+    - yijie-api
+    - yijie-infra
+    - yijie-contracts
+    - yijie-agent-host
+  platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
+  production_bootstrap: true
+  representative_data: 一个授权收件号码、合成任务引用和脱敏计数
+  critical_path: 独立入口 → 一次真实短信回调 → 原子开户与 30.00 奖励 → Native 权限与 /chat → 一次受理/真实 Host 绑定 → 正常释放资源
+  evidence:
+    commits: []
+    command: NOT RUN
+    environment: NOT RUN
+    exit_code: null
+    status: NOT RUN
+    verified_at: NOT RUN
+    harness:
+      id: H-VERTICAL-001
+      commit: NOT RUN
+      digest: NOT RUN
+    platform: NOT RUN
+    production_bootstrap: true
+    contract_refs: []
+    fixture_refs: []
+    refs: []
+runtime_harnesses:
+  - id: H-VERTICAL-001
+    purpose: 验证真实手机号登录后的账号边界与正常退出
+    commit: NOT RUN
+    digest: NOT RUN
+    default_enabled: false
+    real_platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
+    production_bootstrap: true
+    representative_data: 专属栈、两个受控测试号码及合成任务内容
+    failure_classes:
+      - product_failure
+      - harness_failure
+      - platform_failure
+      - gate_failure
+    qualification:
+      status: NOT RUN
+      verified_at: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      positive_control:
+        status: NOT RUN
+        evidence_ref: NOT RUN
+      negative_controls:
+        product_failure:
+          status: NOT RUN
+          observed_class: NOT RUN
+          evidence_ref: NOT RUN
+        harness_failure:
+          status: NOT RUN
+          observed_class: NOT RUN
+          evidence_ref: NOT RUN
+        platform_failure:
+          status: NOT RUN
+          observed_class: NOT RUN
+          evidence_ref: NOT RUN
+        gate_failure:
+          status: NOT RUN
+          observed_class: NOT RUN
+          evidence_ref: NOT RUN
+      timeout_control:
+        status: NOT RUN
+        evidence_ref: NOT RUN
+      cleanup_control:
+        status: NOT RUN
+        evidence_ref: NOT RUN
+      content_free_verdict:
+        status: NOT RUN
+        evidence_ref: NOT RUN
+slices:
+  - id: S1
+    intent: 独立启动器、OIDC 手机登录与操作者配置弹窗
+    required: true
+    prerequisites:
+      - G2A
+      - G2V
+    commits: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+    local_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 执行切片专属正常业务用例。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    boundary_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 短信验证决定身份，发码不产生业务账号。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    vertical_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 通过新启动方式核对 正常发码、改号、取消、一次性消费。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    freshness:
+      verified_at: NOT RUN
+      commits: []
+      contract_refs: []
+      fixture_refs: []
+      harness:
+        id: H-VERTICAL-001
+        commit: NOT RUN
+        digest: NOT RUN
+      platform: NOT RUN
+      production_bootstrap: true
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
+        implementation reference changes
+    status: pending
+    status_reason: 已恢复实施，账号客户端开发签名待就绪，短信配置工具可独立运行。
+  - id: S2
+    intent: 首次个人空间、成员角色、积分账户映射与一次性首登奖励
+    required: true
+    prerequisites:
+      - S1
+    commits: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+    local_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 执行切片专属正常业务用例。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    boundary_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 首次开户原子提交个人空间、账本及唯一一笔 30.00 积分的奖励流水。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    vertical_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 通过新启动方式核对 API 同身份并发开户、首次奖励唯一及合法重试。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    freshness:
+      verified_at: NOT RUN
+      commits: []
+      contract_refs: []
+      fixture_refs: []
+      harness:
+        id: H-VERTICAL-001
+        commit: NOT RUN
+        digest: NOT RUN
+      platform: NOT RUN
+      production_bootstrap: true
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
+        implementation reference changes
+    status: pending
+    status_reason: 开户与赠分已有组件证据，真实手机号的开户与重登验收待执行。
+  - id: S3
+    intent: Native、Host、Runtime 的任务会话和计划按登录账号切换
+    required: true
+    prerequisites:
+      - S2
+    commits: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+    local_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 执行切片专属正常业务用例。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    boundary_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 切换登录代后旧上下文和旧资源仅能由原账号重新授权。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    vertical_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 通过新启动方式核对 同机 A→B→A 的资源、事件与任务可见性。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    freshness:
+      verified_at: NOT RUN
+      commits: []
+      contract_refs: []
+      fixture_refs: []
+      harness:
+        id: H-VERTICAL-001
+        commit: NOT RUN
+        digest: NOT RUN
+      platform: NOT RUN
+      production_bootstrap: true
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
+        implementation reference changes
+    status: pending
+    status_reason: SQLCipher、界面缓存、私有任务和 Host 作用域的组件验证通过，实机 A/B 切换待执行。
+  - id: S4
+    intent: 按账户余额受理新发送、已受理轮次全额结算、余额弹窗与同机联调
+    required: true
+    prerequisites:
+      - S2
+      - S3
+    commits: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+    local_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 执行切片专属正常业务用例。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    boundary_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 正余额才受理新轮次。收费事件绑定原账户并按实际消耗幂等结算，可跨零。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    vertical_evidence:
+      required: true
+      status: NOT RUN
+      command: NOT RUN
+      environment: NOT RUN
+      exit_code: null
+      verified_at: NOT RUN
+      refs: []
+      reason: 通过新启动方式核对两账号回执、余额跨零、发送被拒时的提示及幂等重放。
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
+    freshness:
+      verified_at: NOT RUN
+      commits: []
+      contract_refs: []
+      fixture_refs: []
+      harness:
+        id: H-VERTICAL-001
+        commit: NOT RUN
+        digest: NOT RUN
+      platform: NOT RUN
+      production_bootstrap: true
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
+        implementation reference changes
+    status: pending
+    status_reason: 普通首发、续发、跨零结算、迟到回执及余额弹窗已有组件证据，真实账号模型回合及后台计划派发待验。
+final_e2e:
+  core_vertical:
+    required: true
+    reason: 同一 Mac 的真实短信、开户奖励、A/B 访问、积分用尽后的发送拦截与三账对照。
+    status: NOT RUN
+    command: NOT RUN
+    environment: NOT RUN
+    exit_code: null
+    verified_at: NOT RUN
+    commits: []
+    contract_refs: []
+    fixture_refs: []
+    harness:
+      id: H-VERTICAL-001
+      commit: NOT RUN
+      digest: NOT RUN
+    platform: NOT RUN
+    production_bootstrap: true
+    evidence_refs: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+  accessibility_visual:
+    required: true
+    reason: 登录、等待、重试、键盘焦点、短信冷却提示与积分不足弹窗。
+    status: NOT RUN
+    command: NOT RUN
+    environment: NOT RUN
+    exit_code: null
+    verified_at: NOT RUN
+    commits: []
+    contract_refs: []
+    fixture_refs: []
+    harness:
+      id: H-VERTICAL-001
+      commit: NOT RUN
+      digest: NOT RUN
+    platform: NOT RUN
+    production_bootstrap: true
+    evidence_refs: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+  teardown:
+    required: true
+    reason: 正常退出和切换后的本地资源释放、原账号恢复及迟到入账。
+    status: NOT RUN
+    command: NOT RUN
+    environment: NOT RUN
+    exit_code: null
+    verified_at: NOT RUN
+    commits: []
+    contract_refs: []
+    fixture_refs: []
+    harness:
+      id: H-VERTICAL-001
+      commit: NOT RUN
+      digest: NOT RUN
+    platform: NOT RUN
+    production_bootstrap: true
+    evidence_refs: []
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
+failure_circuit_breaker:
+  same_failure_threshold: 3
+  policy: third equivalent failure blocks retries and local patches until a root-cause audit produces discriminating
+    evidence and an authorized next action
+  incidents: []
+documents:
+  brief: 00-feature-brief.md
+  requirements: 01-requirements.md
+  impact: 02-impact-assessment.md
+  decisions_and_risks: 03-decisions-and-risks.md
+  contract_plan: 04-contract-change-plan.md
+  temporal_contract: 04A-temporal-contract-matrix.md
+  technical_design: 05-technical-design.md
+  test_plan: 06-test-plan.md
+  implementation_plan: 07-implementation-plan.md
+  verification: 08-verification-report.md
+  release_and_rollback: 09-release-and-rollback.md
+  delivery_summary: 10-delivery-summary.md
+  design_audit: 11-design-audit.md
+  implementation_record: 12-implementation.md
+  execution_pause: 13-execution-paused.md
+  independent_verification: 14-independent-verification.md
+investigated_runtime:
+  repository: yijie-codex
+  full_sha: 54bc9de9092a604863abe46aaaea8a4ead436368
+  scope: 只读核对原生 thread/turn 与模型账号边界
+intake:
+  date: 2026-11-30
+  requested_delivery: 按审计修订方案实施，并用两个账号验收
+  sms_provider: 阿里云号码认证服务（短信认证）
+  proposed_desktop_command: pnpm tauri:login-local
+  implementation: 账号候选已本地固定，独立组件验证通过，签名客户端真实短信联通待执行
+  live_sms: 未发送
+  credential_prompt: 本机弹窗已保存，新进程静默读取成功，退出码 0
+  sms_secret_store: macOS 登录钥匙串的短信专属条目，首次本机弹窗，后续静默读取
+  desktop_secret_store: Data Protection Keychain，沿用账号客户端原签名方案
+  account_credit_policy:
+    signup_grant_hundredths: 3000
+    grant_once_per: user
+    grant_on: first_successful_login
+    new_send_requires_positive_settled_balance: true
+    insufficient_balance_dialog_title: 积分不足
+    allow_negative_settled_balance: true
+requirement_acceptance:
+  - id: AC-01
+    status: NOT RUN
+  - id: AC-02
+    status: NOT RUN
+  - id: AC-03
+    status: NOT RUN
+  - id: AC-04
+    status: NOT RUN
+  - id: AC-05
+    status: NOT RUN
+  - id: AC-06
+    status: NOT RUN
+  - id: AC-07
+    status: NOT RUN
+  - id: AC-08
+    status: NOT RUN
+  - id: AC-09
+    status: NOT RUN
+  - id: AC-10
+    status: NOT RUN
+  - id: AC-11
+    status: NOT RUN
+  - id: AC-12
+    status: NOT RUN
+  - id: AC-13
+    status: NOT RUN
+  - id: AC-14
+    status: NOT RUN
+  - id: AC-15
+    status: NOT RUN
+  - id: AC-16
+    status: NOT RUN
+  - id: AC-17
+    status: NOT RUN
+  - id: AC-18
+    status: NOT RUN
+  - id: AC-19
+    status: NOT RUN

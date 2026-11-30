@@ -1,5 +1,9 @@
 # 易界项目 Codex 长期协作记忆
 
+## FEAT-178 手机号登录已恢复实施（2026-11-30）
+
+15:31 的暂停已经解除。短信工具改用与生图相同的登录钥匙串机制，首次弹窗、后续静默读取。账号客户端经需求方确认沿用原开发签名与 Data Protection Keychain，真实 A/B 产品验收待执行。详见[实施记录](../features/FEAT-178-local-sms-login-personal-workspace/12-implementation.md)和[历史暂停点](../features/FEAT-178-local-sms-login-personal-workspace/13-execution-paused.md)。
+
 ## 连接器改动已提交推送并接入日常版本（2026-11-17）
 
 用户本轮明确授权审计全部改动、逐仓提交推送、清理缓存并启用日常版本。5个有改动仓库的62份原文件已提交；原生观察、逐次批准与 `_meta` 链路沿用既有 Codex 能力，无新 Runtime 补丁/审批数据库。Contracts提交号前进造成6份来源记录过期，已用 canonical 同步器修正来源，协议/生成代码不变。详情及精确提交见[本轮交付记录](2026-11-17-workspace-delivery-and-cleanup.md)。
