@@ -75,20 +75,19 @@ gate_reasons:
   G2V: 单账号真实短信开户、积分与 Host 绑定已成功，协调器的四类失败对照尚未全部取证。
 execution_pause:
   requested_by: 需求方
-  resumed_on: '2026-11-30'
+  status: paused
+  previous_pause_at: '2026-11-30T15:31:31+08:00'
+  last_resumed_on: '2026-12-01'
   historical_record: 13-execution-paused.md
-  paused_at: '2026-11-30T15:31:31+08:00'
+  paused_at: '2026-12-01T00:35:20+08:00'
   resume_on: 需求方明确指示恢复
   checkpoint: G2V
-  preflight:
-    command: python3 -B scripts/qualify-feat178.py --vertical
-    outcome: platform_failure
-    exit_code: 3
-    keychain_osstatus: -34018
-  actual_sms_sent: 0
-  actual_personal_workspaces: 0
-  live_ab_acceptance: NOT RUN
-  local_services: stopped
+  next_verification: 四类失败分类及超时对照
+  live_account_evidence: 14-independent-verification.md
+  verified_personal_workspaces_before_pause: 2
+  sms_requests_this_work_period: 0
+  model_turns_this_work_period: 0
+  local_services: running_account_a_host_ready_after_manual_retry
   data_volumes: retained
 independent_verification:
   date: '2026-11-30'
