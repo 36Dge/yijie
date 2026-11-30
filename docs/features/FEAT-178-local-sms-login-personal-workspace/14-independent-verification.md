@@ -33,6 +33,10 @@
 
 ## 客户端验收条件
 
-账号客户端需要本机具有私钥的 Apple Development 身份，以及覆盖 `ai.yijie.feat178.desktop` 和钥匙串访问组的 Mac App Development 描述文件。预检当时有效身份为 0，`--vertical` 返回 3。系统浏览器对专属 localhost TLS 根的信任也待本机确认。满足后，从真实短信登录、开户及 Host 绑定继续正式 A/B 验收。[本机启动说明](../../../../yijie-desktop/docs/personal-login-local.md) · [Apple 开发描述文件](https://developer.apple.com/help/account/provisioning-profiles/create-a-development-provisioning-profile/)
+2026-11-30 晚，钥匙串识别出 1 个带私钥的有效 Apple Development 身份。Xcode 从 Apple 取得了匹配当前 Mac、开发证书及 `ai.yijie.feat178.desktop` 的 Mac 开发描述文件，有效至北京时间 2026-12-07 22:30:50。易界签名脚本已实际签署本机账号 App，全架构严格验签、内嵌描述文件及钥匙串访问组校验通过。[Apple 开发描述文件](https://developer.apple.com/help/account/provisioning-profiles/create-a-development-provisioning-profile/)
+
+项目 CA 的用户信任限定为 localhost 的 SSL 策略。由于 Chrome 忽略带主机名策略字符串的 macOS 信任规则，另为现有浏览器端专属证书配置 SSL 签名用途的信任。该证书具有关键的 `CA:FALSE` 约束、单一 `DNS:localhost` 名称和服务器认证用途。易界启动器的系统校验通过，默认 Google Chrome 在全新临时配置中也通过正常 HTTPS 连接读取了本机验证页，服务端实际收到该请求。[Chromium 的 macOS 信任处理](https://chromium.googlesource.com/chromium/src/+/main/net/cert/internal/trust_store_mac.cc)
+
+本机续期使用的 Xcode 工程保存在桌面仓的 `.local/feat178/provisioning/FEAT178Account.xcodeproj`。本次配置没有发起真实短信登录。真实开户、首次 30.00 积分及 A/B 验收仍待执行。[本机启动说明](../../../../yijie-desktop/docs/personal-login-local.md)
 
 本轮模型付费请求为 0。空原生 thread 在没有消息记录时正常重启，Runtime 报告没有可恢复的 rollout。已确认账号的 Host 映射和本地历史恢复，真实模型对话续接、有费账务、实机切换及后台计划运行仍待分别取证。用户禁止的强杀、权限破坏、运行时替换或攻击注入均未用于验收。

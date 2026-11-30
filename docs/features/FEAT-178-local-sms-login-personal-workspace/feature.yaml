@@ -66,13 +66,13 @@ gates:
   G1_design_ready: pass
   G2_implementation_ready: pass
   G2A_contract_ready: pass
-  G2V_vertical_feasibility: blocked
+  G2V_vertical_feasibility: pending
   G4_code_complete: pending
   G5_production_ready: pending
   G6_delivery_complete: pending
 gate_reasons:
   G2A: 新增开户、对话发送受理、账号余额与受信结算绑定，需要先形成不可变契约。
-  G2V: 已恢复实施。账号客户端继续使用受保护钥匙串，签名预检缺少有效开发身份和匹配描述文件；短信配置工具独立使用登录钥匙串。
+  G2V: 账号客户端实际签名、开发描述文件、钥匙串访问组及默认浏览器的 localhost HTTPS 已核验，真实短信登录与开户待执行。
 execution_pause:
   requested_by: 需求方
   resumed_on: '2026-11-30'
@@ -106,6 +106,19 @@ independent_verification:
   real_model_turns: 0
   live_ab_acceptance: NOT RUN
   vertical_preflight_exit: 3
+local_signing_setup:
+  verified_on: '2026-11-30'
+  verified_commits:
+    yijie-desktop: 5dd75a19af11f498d20e2eb792bfc3f74105e633
+    yijie-infra: de014f217db08237d42d2f36fb46e7469f94bb11
+  bundle_id: ai.yijie.feat178.desktop
+  apple_development_identities: 1
+  current_mac_in_profile: true
+  profile_expires_at: '2026-12-07T22:30:50+08:00'
+  signed_app_verification: pass
+  macos_localhost_trust: pass
+  chrome_localhost_https: pass
+  live_sms_sent_during_setup: 0
 temporal_contract_matrix:
   required: true
   applicability_reason: 挑战、开户赠分、切换、发送受理与结算均涉及跨进程的持久结果及重试。
@@ -465,7 +478,7 @@ slices:
       invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
         implementation reference changes
     status: pending
-    status_reason: 已恢复实施，账号客户端开发签名待就绪，短信配置工具可独立运行。
+    status_reason: 开发签名、浏览器 HTTPS 和短信配置已就绪，真实手机号的首登流程待实机验收。
   - id: S2
     intent: 首次个人空间、成员角色、积分账户映射与一次性首登奖励
     required: true
