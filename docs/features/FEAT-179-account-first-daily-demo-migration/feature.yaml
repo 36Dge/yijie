@@ -14,7 +14,7 @@ feature:
 scope:
   risk_level: high
   data_classification: restricted
-  contract_impact: semantic
+  contract_impact: breaking
   database_change: migrate
   persistence_change: replay
   runtime_change: platform
@@ -45,19 +45,19 @@ immutable_references:
     - { repository: yijie-coze, full_sha: 056246178042c71ea7869aabb67b169b5331c791 }
   contracts:
     - id: personal-accounts
-      version: 0.2.0
-      full_commit: 95f8017df47803f55acb49c06c9b8591298ddf64
-      digest: 2665426d61bcc0b080f6824b02c426acc16cd951d68b6e4aa0ed7ba849c5a5ce
+      version: 0.3.0
+      full_commit: 79f8651c71da6edddadc5428e840198c37b4c415
+      digest: 63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
       generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
     - id: personal-execution
-      version: 0.2.0
-      full_commit: 95f8017df47803f55acb49c06c9b8591298ddf64
-      digest: c3ecd45ee05b13620e21aa768186bb4d7eca237fca7cb9f708bcba3dc068b307
+      version: 0.3.0
+      full_commit: 79f8651c71da6edddadc5428e840198c37b4c415
+      digest: e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
       generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
     - id: personal-sms
-      version: 0.2.0
-      full_commit: 95f8017df47803f55acb49c06c9b8591298ddf64
-      digest: 12e104e37a7ae21b1ec9981782433c26501b829accc133d155e8ef1635605139
+      version: 0.3.0
+      full_commit: 79f8651c71da6edddadc5428e840198c37b4c415
+      digest: f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
       generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
   fixtures: []
   release_artifacts: []
@@ -138,7 +138,7 @@ temporal_contract_matrix:
         - replay
         - terminal
         - cleanup
-    - id: FLOW-HISTORY
+    - id: FLOW-EXCLUSIONS
       ordered_phases:
         - producer
         - persistence
@@ -191,9 +191,9 @@ temporal_contract_matrix:
       executable_tests:
         - TCONF-005
     - id: TINV-006
-      statement: 迁入历史只获得读取和后续正规受理的归属，导入不产生可执行发送或消费；原有根轮次和已结算金额保留。
+      statement: Demo 聊天与定时计划没有目标导入记录或派发，既有账号内容保留，原计费依据仅作账务用途。
       scenario_ids:
-        - FLOW-HISTORY
+        - FLOW-EXCLUSIONS
         - FLOW-LEDGER
       slice_ids:
         - S3
@@ -273,7 +273,7 @@ temporal_contract_matrix:
       required: true
       repository: yijie-desktop
       command: >-
-        cargo test --manifest-path src-tauri/Cargo.toml --lib imported_history_continuation
+        cargo test --manifest-path src-tauri/Cargo.toml --lib migration_excludes_demo_chats_and_schedules
       slice_id: S3
       status: NOT RUN
       exit_code: null
@@ -472,7 +472,7 @@ slices:
     status: pending
     status_reason: 需求阶段，尚未实施。
   - id: S3
-    intent: 归并 Demo 私有数据、已结算净余额及待结算归属
+    intent: 归并获准的 Demo 非聊天、非计划资产及已结算净余额和待结算归属
     required: true
     prerequisites:
       - S1
@@ -486,7 +486,7 @@ slices:
       exit_code: null
       verified_at: NOT RUN
       refs: []
-      reason: 按源归并、原会话续发、加密历史、净额与迟到费用
+      reason: 按来源归并获准资产、核对排除项、净额与迟到费用
       exception: { owner: N/A, approved_at: N/A, reason: N/A }
     boundary_evidence:
       required: true
@@ -714,6 +714,7 @@ design_audit:
   product_verification: NOT RUN
 
 local_implementation:
+  excluded_source_domains: [demo_chat_history, demo_scheduled_plans]
   scope: 比较本机产品流程与功能，线上候选另行提供
   live_sms_dispatches: 2
   live_sms_proofs: 2
@@ -721,8 +722,8 @@ local_implementation:
   product_cutover: pending
   real_credit_transfer: false
   repositories:
-    yijie-contracts: 95f8017df47803f55acb49c06c9b8591298ddf64
-    yijie-api: 6d425b5971a0586c77ab8720ea3b818fc7d22061
-    yijie-desktop: c780ca6721e0f801e4b09647cfb4596a65018a84
-    yijie-agent-host: 94b500047d11b2cc6b19200e066352113f7e25f8
-    yijie-infra: c8727cfaac7a709fd07aed1a401034f1aa50ef27
+    yijie-contracts: 79f8651c71da6edddadc5428e840198c37b4c415
+    yijie-api: a69c0c5ae3c9462b9a7093c73ae2b5e03e777bf1
+    yijie-desktop: 20e926a6b4d57df38922d8d1f9bb72ad16e31973
+    yijie-agent-host: 339b9bbe57b07e12084c952a29b7a09ad2a94d66
+    yijie-infra: 37ebde19296fc5431c1ae10f22a2aa723fdb5db9

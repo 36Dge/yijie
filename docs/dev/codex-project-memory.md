@@ -2,7 +2,7 @@
 
 ## FEAT-179 账号候选开始实施（2026-12-01）
 
-本机账号候选已开始联调。负责人确认开放任意有效 +86 手机号，Demo 已结算净余额并入指定目标账号的可用积分。完整业务入口、按账号隔离、原数据归并及旧身份退役的验收口径见 [FEAT-179 需求草案](../features/FEAT-179-account-first-daily-demo-migration/00-feature-brief.md)。源码审计已补齐旧会话续聊绑定、净额及迟到费用、已有账号权限升级与切换恢复。[审计记录](../features/FEAT-179-account-first-daily-demo-migration/11-design-audit.md)。两个真实账号已完成首次登录或回访；单号频率、并发及验证码结果遵从阿里云 PNVS。日常切换与数据迁移进度见[实施验证](../features/FEAT-179-account-first-daily-demo-migration/08-verification-report.md)。
+本机账号候选已开始联调。负责人确认开放任意有效 +86 手机号，Demo 已结算净余额并入指定目标账号的可用积分。完整业务入口、按账号隔离、原数据归并及旧身份退役的验收口径见 [FEAT-179 需求草案](../features/FEAT-179-account-first-daily-demo-migration/00-feature-brief.md)。初版源码审计覆盖账务净额、迟到费用、既有账号授权及切换恢复。旧会话续聊建议已由负责人后续决定取代。[审计记录](../features/FEAT-179-account-first-daily-demo-migration/11-design-audit.md)。两个真实账号已完成首次登录或回访；单号频率、并发及验证码结果遵从阿里云 PNVS。负责人追加排除 Demo 聊天历史和定时计划数据。日常切换与数据迁移进度见[实施验证](../features/FEAT-179-account-first-daily-demo-migration/08-verification-report.md)。
 
 ## FEAT-178 手机号登录已结项（2026-12-01）
 
