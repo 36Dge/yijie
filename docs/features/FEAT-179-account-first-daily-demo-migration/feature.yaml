@@ -220,11 +220,12 @@ temporal_contract_matrix:
       command: >-
         pnpm exec vitest run src/authorization/account-daily-parity.test.ts
       slice_id: S2
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T20:42:48+08:00
+      commits:
+        - { repository: yijie-desktop, full_sha: e2d8fc0fbd65ab9db8e88d3675f49766e034a89c }
+      evidence_ref: 08-verification-report.md#H179-NAV
       exception: { owner: N/A, approved_at: N/A, reason: N/A }
       planned_case: AC-03、08、14
     - id: TCONF-003
@@ -260,11 +261,12 @@ temporal_contract_matrix:
       command: >-
         go -C backend test ./domain/workflow/localadapter -run '^TestPersonalSpaceIsolation$' -count=1
       slice_id: S2
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T20:42:49+08:00
+      commits:
+        - { repository: yijie-coze, full_sha: bdf8af663a0921a22ac272f25e0709c406aee73f }
+      evidence_ref: 08-verification-report.md#H179-COZE
       exception:
         owner: N/A
         approved_at: N/A
@@ -718,14 +720,18 @@ local_implementation:
   owner_contract_review: 2026-12-01 负责人确认排除旧聊天和定时计划后的剩余需求，授权本机隔离实施。
   excluded_source_domains: [demo_chat_history, demo_scheduled_plans]
   scope: 比较本机产品流程与功能，线上候选另行提供
-  live_sms_dispatches: 2
-  live_sms_proofs: 2
+  live_sms_dispatches: 6
+  live_sms_accepted: 5
+  separately_rejected_provider_requests: 1
+  excess_accepted_sms_in_first_ledger_run: 1
+  live_sms_proofs: 5
   provider_owns_recipient_policy: true
   product_cutover: pending
   real_credit_transfer: false
   repositories:
     yijie-contracts: 79f8651c71da6edddadc5428e840198c37b4c415
-    yijie-api: bcb0d81f98d857fe0129299931a0d7acdc5ad59f
-    yijie-desktop: d5f10df0ed886d232435f0da1d1c9552b9a30d4a
+    yijie-api: d14c311c123cdc09c440b261f6af6aaf0021fb55
+    yijie-desktop: e2d8fc0fbd65ab9db8e88d3675f49766e034a89c
+    yijie-coze: bdf8af663a0921a22ac272f25e0709c406aee73f
     yijie-agent-host: 339b9bbe57b07e12084c952a29b7a09ad2a94d66
     yijie-infra: 4a0db9a2c45dd653654796bbbcf6b489eea0d59d
