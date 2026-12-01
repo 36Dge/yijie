@@ -1,8 +1,8 @@
 # 易界项目 Codex 长期协作记忆
 
-## FEAT-178 手机号登录已恢复实施（2026-11-30）
+## FEAT-178 手机号登录已结项（2026-12-01）
 
-15:31 的暂停已经解除。短信工具改用与生图相同的登录钥匙串机制，首次弹窗、后续静默读取。账号客户端经需求方确认沿用原开发签名与 Data Protection Keychain，真实 A/B 产品验收待执行。详见[实施记录](../features/FEAT-178-local-sms-login-personal-workspace/12-implementation.md)和[历史暂停点](../features/FEAT-178-local-sms-login-personal-workspace/13-execution-paused.md)。
+需求负责人确认以 G4 本机功能验收关闭 FEAT-178，并移除本需求的 G5、G6 门禁。A、B 已完成真实短信登录、工作空间隔离及一次性赠分验收，原 Demo 免登录入口已验证。短信凭据由登录钥匙串保存，签名账号客户端继续使用 Data Protection Keychain。[结项记录](../features/FEAT-178-local-sms-login-personal-workspace/10-delivery-summary.md)
 
 ## 连接器改动已提交推送并接入日常版本（2026-11-17）
 

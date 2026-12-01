@@ -5,8 +5,9 @@ feature:
   id: FEAT-178
   slug: local-sms-login-personal-workspace
   title: 本地手机号登录与个人工作空间
-  status: in_progress
+  status: completed
   created_at: 2026-11-30
+  closed_at: 2026-12-01
   requirement_owner: 段成威
   technical_owner: 段成威
   reviewer: 段成威
@@ -64,21 +65,21 @@ gates:
   G2A_contract_ready: pass
   G2V_vertical_feasibility: pass
   G4_code_complete: pass
-  G5_production_ready: pending
-  G6_delivery_complete: pending
+  G5_production_ready: not_applicable
+  G6_delivery_complete: not_applicable
 gate_reasons:
   G2A: 新增开户、对话发送受理、账号余额与受信结算绑定，需要先形成不可变契约。
   G2V: 签名客户端实机回访、私有空间和积分、Host 绑定、四类失败对照、自然超时与正常退出均已核对。
+  G5: 需求负责人于 2026-12-01 将本门禁移出 FEAT-178 的结项范围。
+  G6: 需求负责人确认以已通过的 G4 本机功能验收结项，移除本门禁。
 execution_pause:
   requested_by: 需求方
-  status: resumed
+  status: closed
   previous_pause_at: '2026-11-30T15:31:31+08:00'
   last_resumed_on: '2026-12-01'
   historical_record: 13-execution-paused.md
   paused_at: '2026-12-01T00:35:20+08:00'
-  resume_on: 需求方明确指示恢复
   checkpoint: G4
-  next_verification: 本机正式启用由负责人另行确认
   live_account_evidence: 14-independent-verification.md
   verified_personal_workspaces_before_pause: 2
   sms_requests_this_work_period: 2
