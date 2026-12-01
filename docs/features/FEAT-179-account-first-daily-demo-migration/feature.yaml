@@ -65,7 +65,7 @@ gates:
   G0_intake: pass
   G1_design_ready: pass
   G2_implementation_ready: pass
-  G2A_contract_ready: pending
+  G2A_contract_ready: pass
   G2V_vertical_feasibility: pending
   G4_code_complete: pending
   G5_production_ready: pending
@@ -231,13 +231,14 @@ temporal_contract_matrix:
       required: true
       repository: yijie-api
       command: >-
-        go test -tags personalintegration -count=1 ./internal/modules/personal -run '^TestImportedLedgerCutover$'
+        go test -race -tags personalintegration -count=1 ./cmd/personal-local -run '^TestImportedLedgerCutover$'
       slice_id: S3
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T19:47:08+08:00
+      commits:
+        - { repository: yijie-api, full_sha: bcb0d81f98d857fe0129299931a0d7acdc5ad59f }
+      evidence_ref: 08-verification-report.md#H179-LEDGER
       exception: { owner: N/A, approved_at: N/A, reason: N/A }
       planned_case: AC-04 至 08、12、13、15
     - id: TCONF-004
@@ -319,8 +320,8 @@ vertical_feasibility:
 runtime_harnesses:
   - id: H-VERTICAL-001
     purpose: 后续按真实账号路径观察归属、结算和退役
-    commit: NOT RUN
-    digest: NOT RUN
+    commit: d721b79f54610d026f06a9a2f7f9ab7df6aa7a34
+    digest: afc2868c85b561420185b219629b6d89ef004239970cbd482bd197348bdfc802
     default_enabled: false
     real_platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
@@ -331,40 +332,40 @@ runtime_harnesses:
       - platform_failure
       - gate_failure
     qualification:
-      status: NOT RUN
-      verified_at: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
+      status: PASS
+      verified_at: 2026-12-01T19:50:14+08:00
+      command: python3 -B scripts/qualify-feat179.py --controls 4e1931f9-76ed-4602-b1a7-4724ad957d78 --receiver-login 6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof 927f3422-63fc-4262-b1dd-77b6dc46a8ef
+      environment: 本机 macOS、Apple Development 账号客户端、独立账号 PostgreSQL 和只读日常账本
+      exit_code: 0
       positive_control:
-        status: NOT RUN
-        evidence_ref: NOT RUN
+        status: PASS
+        evidence_ref: 08-verification-report.md#H179-QUAL
       negative_controls:
         product_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: product_failure
+          evidence_ref: 08-verification-report.md#H179-QUAL
         harness_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: harness_failure
+          evidence_ref: 08-verification-report.md#H179-QUAL
         platform_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: platform_failure
+          evidence_ref: 08-verification-report.md#H179-QUAL
         gate_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: gate_failure
+          evidence_ref: 08-verification-report.md#H179-QUAL
       timeout_control:
-        status: NOT RUN
-        evidence_ref: NOT RUN
+        status: PASS
+        evidence_ref: 08-verification-report.md#H179-QUAL
       cleanup_control:
-        status: NOT RUN
-        evidence_ref: NOT RUN
+        status: PASS
+        evidence_ref: 08-verification-report.md#H179-QUAL
       content_free_verdict:
-        status: NOT RUN
-        evidence_ref: NOT RUN
+        status: PASS
+        evidence_ref: 08-verification-report.md#H179-QUAL
 slices:
   - id: S1
     intent: 构建真实账号入口候选，验证身份连续性及名单外 +86 注册
@@ -714,6 +715,7 @@ design_audit:
   product_verification: NOT RUN
 
 local_implementation:
+  owner_contract_review: 2026-12-01 负责人确认排除旧聊天和定时计划后的剩余需求，授权本机隔离实施。
   excluded_source_domains: [demo_chat_history, demo_scheduled_plans]
   scope: 比较本机产品流程与功能，线上候选另行提供
   live_sms_dispatches: 2
@@ -723,7 +725,7 @@ local_implementation:
   real_credit_transfer: false
   repositories:
     yijie-contracts: 79f8651c71da6edddadc5428e840198c37b4c415
-    yijie-api: a69c0c5ae3c9462b9a7093c73ae2b5e03e777bf1
-    yijie-desktop: 20e926a6b4d57df38922d8d1f9bb72ad16e31973
+    yijie-api: bcb0d81f98d857fe0129299931a0d7acdc5ad59f
+    yijie-desktop: d5f10df0ed886d232435f0da1d1c9552b9a30d4a
     yijie-agent-host: 339b9bbe57b07e12084c952a29b7a09ad2a94d66
-    yijie-infra: 37ebde19296fc5431c1ae10f22a2aa723fdb5db9
+    yijie-infra: 4a0db9a2c45dd653654796bbbcf6b489eea0d59d
