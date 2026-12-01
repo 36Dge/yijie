@@ -14,6 +14,38 @@
 
 ## 文档核验
 
+### G2V 验收工具资格，2026-12-01
+
+真实正向对照来自 B 已完成的签名客户端运行。元仓提交 `31ccef20945eaa786704f6a701c78610e1dcb087` 的协调器只读重核真实账号回执。四类对照通过同一判定函数，使用正常业务值和验收协议状态，输出以下结果。此次分类对照没有写入产品账本。[协调器](../../../scripts/qualify-feat178.py)
+
+<!-- evidence: H178-PRODUCT -->
+
+- 首次奖励观测的独立输入为 revision 1、余额 0，得到 `product_failure / wrong_signup_balance`。正常运行中，签名客户端只有实际读取到对应账本结果才产生该观测。
+
+<!-- evidence: H178-HARNESS -->
+
+- 独立对照移除内存中的绑定观测，保留真实正常退出回执和成功退出码，得到 `harness_failure / binding_receipt_missing_or_invalid`。
+
+<!-- evidence: H178-PLATFORM -->
+
+- 本机 Docker 尚未启动时执行 `--probe-platform`，返回 3 和 `platform_failure / docker_unavailable`。正常打开 Docker 后预检通过。启动器的平台失败信号也由独立输入覆盖。
+
+<!-- evidence: H178-GATE -->
+
+- 对真实有效的回执使用一个只认另一种合法退出码的测试判据。独立复核仍认定观测有效，将该拒绝分类为 `gate_failure / valid_native_evidence_rejected`。
+
+<!-- evidence: H178-TIMEOUT -->
+
+- 执行 `python3 -B scripts/qualify-feat178.py --vertical --timeout-seconds 4`，签名客户端实际经过 4015 毫秒触发正常退出。运行标识 `99e6e9bf-ddbb-4b70-a1b4-ee6e0ad23c3f`，退出码 7，结果为 `timeout`。这次运行未请求短信。
+
+<!-- evidence: H178-CLEANUP -->
+
+- 同一运行先产生超时回执，后产生正常退出回执。启动器已等待自己管理的 API 和短信适配器退出，实测端口 19443、19445、19446 已关闭。
+
+<!-- evidence: H178-OUTPUT -->
+
+- `--harness-controls` 核对真实正向和超时运行，退出码为 0。输出限定为功能号、阶段、结果类别、超时毫秒数及清理状态；运行标识只用于关联本机验收回执。
+
 恢复实施后取得的账号与积分验证结果见[独立功能验证](14-independent-verification.md)。以下表格为此前的需求审计。
 
 此前建档记录已保留。2026-11-30 审计逐项对照正常入口、权限边界、任务去重、计量账本、官方文档与验收定义。发现和处置见[完整审计记录](11-design-audit.md)。

@@ -75,7 +75,7 @@ gate_reasons:
   G2V: 单账号真实短信开户、积分与 Host 绑定已成功，协调器的四类失败对照尚未全部取证。
 execution_pause:
   requested_by: 需求方
-  status: paused
+  status: resumed
   previous_pause_at: '2026-11-30T15:31:31+08:00'
   last_resumed_on: '2026-12-01'
   historical_record: 13-execution-paused.md
@@ -393,8 +393,8 @@ vertical_feasibility:
 runtime_harnesses:
   - id: H-VERTICAL-001
     purpose: 验证真实手机号登录后的账号边界与正常退出
-    commit: 3e3bb63d575c9cf75aa4b5fe8e4af1445ddb2dcf
-    digest: 5f5e806001009dc957efca5a85312ac5b12c590a6697cc5ea658e2ecebd40205
+    commit: 31ccef20945eaa786704f6a701c78610e1dcb087
+    digest: 32b22b077789d516ca46b5a526628883162183b2b64a7902927a04e7790a8cf6
     default_enabled: false
     real_platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
     production_bootstrap: true
@@ -405,40 +405,40 @@ runtime_harnesses:
       - platform_failure
       - gate_failure
     qualification:
-      status: NOT RUN
-      verified_at: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
+      status: PASS
+      verified_at: '2026-12-01T10:17:22+08:00'
+      command: python3 -B scripts/qualify-feat178.py --harness-controls 383b5298-39f3-42a0-a1dd-0220e8afe63f 99e6e9bf-ddbb-4b70-a1b4-ee6e0ad23c3f
+      environment: 本机 macOS，原生签名账号客户端、真实正向回执、独立分类输入和专属服务正常退出。
+      exit_code: 0
       positive_control:
         status: PASS
         evidence_ref: 08-verification-report.md#LIVE-SMS-ACCOUNT
       negative_controls:
         product_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: product_failure
+          evidence_ref: 08-verification-report.md#H178-PRODUCT
         harness_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: harness_failure
+          evidence_ref: 08-verification-report.md#H178-HARNESS
         platform_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: platform_failure
+          evidence_ref: 08-verification-report.md#H178-PLATFORM
         gate_failure:
-          status: NOT RUN
-          observed_class: NOT RUN
-          evidence_ref: NOT RUN
+          status: PASS
+          observed_class: gate_failure
+          evidence_ref: 08-verification-report.md#H178-GATE
       timeout_control:
-        status: NOT RUN
-        evidence_ref: NOT RUN
+        status: PASS
+        evidence_ref: 08-verification-report.md#H178-TIMEOUT
       cleanup_control:
         status: PASS
-        evidence_ref: 08-verification-report.md#LIVE-SMS-ACCOUNT
+        evidence_ref: 08-verification-report.md#H178-CLEANUP
       content_free_verdict:
         status: PASS
-        evidence_ref: 08-verification-report.md#LIVE-SMS-ACCOUNT
+        evidence_ref: 08-verification-report.md#H178-OUTPUT
 slices:
   - id: S1
     intent: 独立启动器、OIDC 手机登录与操作者配置弹窗
