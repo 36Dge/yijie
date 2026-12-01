@@ -238,6 +238,14 @@ def main():
     if args.harness_controls:return harness_controls(*(str(v) for v in args.harness_controls))
     if args.vertical:return vertical(args.timeout_seconds)
     if args.case and args.component:return component(args.case)
-    if args.case:return report("not_run","product",case=args.case,reason="awaiting_qualified_vertical_and_product_slices")
+    if args.case:
+        from feat178_product import account_observation
+        status,reason,count=account_observation(INFRA,STATE,args.case)
+        if status!="pass":
+            return report(status,"product",case=args.case,reason=reason,verified_accounts=count)
+        code=component(args.case)
+        if code:return code
+        return report("pass","product",case=args.case,verified_accounts=count,
+                      live_account_state=True,isolated_component=True,model_turn_started=False)
     parser.error("choose --vertical or --case, with --component for stand-alone checks")
 if __name__=="__main__":sys.exit(main())
