@@ -66,13 +66,13 @@ gates:
   G1_design_ready: pass
   G2_implementation_ready: pass
   G2A_contract_ready: pass
-  G2V_vertical_feasibility: pending
+  G2V_vertical_feasibility: pass
   G4_code_complete: pending
   G5_production_ready: pending
   G6_delivery_complete: pending
 gate_reasons:
   G2A: 新增开户、对话发送受理、账号余额与受信结算绑定，需要先形成不可变契约。
-  G2V: 单账号真实短信开户、积分与 Host 绑定已成功，协调器的四类失败对照尚未全部取证。
+  G2V: 签名客户端实机回访、私有空间和积分、Host 绑定、四类失败对照、自然超时与正常退出均已核对。
 execution_pause:
   requested_by: 需求方
   status: resumed
@@ -368,7 +368,7 @@ vertical_feasibility:
   critical_path: 独立入口 → 一次真实短信回调 → 原子开户与 30.00 奖励 → Native 权限与 /chat → 一次受理/真实 Host 绑定 → 正常释放资源
   evidence:
     commits:
-      - {repository: yijie-desktop, full_sha: 3748b3d4bd98e8a55419b522aafd57e319c687e5}
+      - {repository: yijie-desktop, full_sha: 02069ad83a9d63bb4587786a45075506b23a0c84}
       - {repository: yijie-api, full_sha: 53bcfa604db331718343c082de51b6118eef4ae3}
       - {repository: yijie-infra, full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a}
       - {repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727}
@@ -377,11 +377,11 @@ vertical_feasibility:
     environment: 已签名 macOS 账号客户端、默认 Chrome、阿里云 PNVS、专属本机 Keycloak 和 PostgreSQL。
     exit_code: 0
     status: PASS
-    verified_at: '2026-12-01T00:20:37+08:00'
+    verified_at: '2026-12-01T10:27:35+08:00'
     harness:
       id: H-VERTICAL-001
-      commit: 3e3bb63d575c9cf75aa4b5fe8e4af1445ddb2dcf
-      digest: 5f5e806001009dc957efca5a85312ac5b12c590a6697cc5ea658e2ecebd40205
+      commit: 31ccef20945eaa786704f6a701c78610e1dcb087
+      digest: 32b22b077789d516ca46b5a526628883162183b2b64a7902927a04e7790a8cf6
     platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
     production_bootstrap: true
     contract_refs:
@@ -389,7 +389,7 @@ vertical_feasibility:
       - 'contract:personal-execution@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#8390ec6d16cd34ce5e0021244ac64b5f59dc71adc5b74ba0eaa17350a25c08e5'
       - 'contract:personal-sms@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#677d502ad2912d6a4fb3e5fcf924f489a29f69669c186b1c80d82ec515248116'
     fixture_refs: []
-    refs: ['08-verification-report.md#LIVE-SMS-ACCOUNT']
+    refs: ['08-verification-report.md#H178-LIVE']
 runtime_harnesses:
   - id: H-VERTICAL-001
     purpose: 验证真实手机号登录后的账号边界与正常退出
@@ -406,13 +406,13 @@ runtime_harnesses:
       - gate_failure
     qualification:
       status: PASS
-      verified_at: '2026-12-01T10:17:22+08:00'
-      command: python3 -B scripts/qualify-feat178.py --harness-controls 383b5298-39f3-42a0-a1dd-0220e8afe63f 99e6e9bf-ddbb-4b70-a1b4-ee6e0ad23c3f
+      verified_at: '2026-12-01T10:27:35+08:00'
+      command: python3 -B scripts/qualify-feat178.py --harness-controls 2f0dec57-fd68-486b-8028-478fe1ff0cc7 99e6e9bf-ddbb-4b70-a1b4-ee6e0ad23c3f
       environment: 本机 macOS，原生签名账号客户端、真实正向回执、独立分类输入和专属服务正常退出。
       exit_code: 0
       positive_control:
         status: PASS
-        evidence_ref: 08-verification-report.md#LIVE-SMS-ACCOUNT
+        evidence_ref: 08-verification-report.md#H178-LIVE
       negative_controls:
         product_failure:
           status: PASS
