@@ -14,3 +14,11 @@
 公共或跨仓协议如需变更，从权威源形成候选并固定版本后再接下游。个人账号、短信与执行族的本机候选已固定到 `95f8017df47803f55acb49c06c9b8591298ddf64`。短信错误响应可附带可公开的原因类别；登录表单将供应商结果转换为中文提示。Runtime 会话恢复、运行权限与原生审批复用现有 Codex 能力。
 
 [个人账号契约](../../../../yijie-contracts/openapi/public/personal-accounts.yaml) · [派发契约](../../../../yijie-contracts/openapi/internal/personal-execution.yaml) · [短信契约](../../../../yijie-contracts/openapi/internal/personal-sms.yaml) · [本地工作流契约](../../../../yijie-contracts/openapi/workflow-local/workflow-local.yaml) · [Runtime 权限](../../../../yijie-codex/codex-rs/protocol/src/permissions.rs)
+
+## 本机候选的权限评审
+
+1. 账号使用现行身份、个人租户和资源权限读取本人的历史流水、费用明细和旧会话绑定。历史账本保留原顺序，余额中的迁移款只计算一次。
+2. 旧会话的导入绑定仅用于查看及识别原任务。用户主动续发时重新检查权限、可用余额和幂等键。
+3. 迟到的供应商用量回执由单独的 mTLS 结算服务提交。API 根据预登记的来源操作、原计价规则与已结算额计算差额。普通客户端和已退役 Host 均不能领取这项结算身份。
+
+上述语义已形成固定契约并完成定向工程检查。项目 G2A 要求负责人确认这些具体语义，随后才进入涉及跨库写入的本机迁移演练。工程证据见[实施验证](08-verification-report.md)。
