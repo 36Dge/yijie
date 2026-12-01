@@ -51,9 +51,9 @@ def control_verdict(value, preview, published, vote=0):
 
 
 class Receipts:
-    def __init__(self, run):
+    def __init__(self, run, collection="qualification"):
         self.run = str(run)
-        self.dir = STATE / "qualification" / self.run
+        self.dir = STATE / collection / self.run
         info = self.dir.stat()
         if self.dir.resolve(strict=True) != self.dir or not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise EvidenceError
@@ -175,20 +175,57 @@ def native_verdict(run, login, decision):
     return "passed" if vote == 0 else "gate_failure"
 
 
+def signed_preview(run, session, login, decision):
+    plan = Receipts(run, "migrations")
+    sms = Receipts(session)
+    dispatch = sms.read("ledger-sms-reservation", intent=str)
+    shown = plan.read("signed-preview-ui", displayed=int, maintenance=bool, pid=int, tenant=str, user=str)
+    api = plan.read("signed-preview-api", **dict.fromkeys(
+        "source_net source_revision opening staged_rows published published_revision replay_revision imported_first_page transfers sends other_rows actual_balance actual_revision".split(), int),
+        head=str, released=bool)
+    original = Receipts(login).read("account-login", route=str, user_id=str, tenant_id=str, balance_hundredths=int, revision=int)
+    before = inventory.preview_transfer(login, decision)
+    if not sms.time("ledger-sms-reservation") <= plan.time("signed-preview-api") <= plan.time("signed-preview-ui"):
+        raise EvidenceError
+    query = """SELECT json_build_object('verified',count(*)) FROM personal_sms_challenges c
+        JOIN personal_sms_recipient_grant_history g ON g.phone_key=c.phone_key AND g.id=:'decision'::uuid AND g.units>0
+        JOIN personal_phone_subjects s ON s.phone_key=c.phone_key
+        JOIN user_identities i ON i.subject=s.subject::text AND i.user_id=:'owner'::uuid
+            AND i.issuer='https://localhost:18443/realms/yijie-178'
+        WHERE c.intent_id=:'intent'::uuid AND c.phase='consumed';"""
+    observed = inventory.snapshot(STATE / "api-dsn", "yijie_personal", 19432, "yijie_personal_178", query,
+                                 dict(decision=decision, intent=uuid.UUID(dispatch["intent"]), owner=uuid.UUID(original["user_id"])))
+    valid = (observed == {"verified": 1} and shown["maintenance"] and shown["pid"] > 1
+             and (shown["user"], shown["tenant"]) == (original["user_id"], original["tenant_id"])
+             and api["opening"] == api["actual_balance"] == original["balance_hundredths"] and api["actual_revision"] == original["revision"]
+             and api["staged_rows"] == api["sends"] == api["other_rows"] == 0 and api["transfers"] == 1
+             and api["published_revision"] == api["replay_revision"] == api["actual_revision"] + 1
+             and api["head"] == "migration_transfer" and api["imported_first_page"] == min(20, api["source_revision"])
+             and api["source_revision"] == before["source_revision"] and api["source_net"] == before["source_balance_hundredths"]
+             and api["published"] == api["opening"] + api["source_net"] == shown["displayed"] and api["released"])
+    return "passed" if valid else "product_failure"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_mutually_exclusive_group(required=True)
     actions.add_argument("--controls", type=uuid.UUID, metavar="TIMEOUT_RUN")
     actions.add_argument("--native-run", type=uuid.UUID)
+    actions.add_argument("--signed-preview", type=uuid.UUID)
+    parser.add_argument("--session-run", type=uuid.UUID)
     parser.add_argument("--receiver-login", required=True, type=uuid.UUID)
     parser.add_argument("--recipient-proof", required=True, type=uuid.UUID)
     args = parser.parse_args()
+    if bool(args.signed_preview) != bool(args.session_run):
+        parser.error("--signed-preview and --session-run must be supplied together")
     status = platform(sys.platform)
     details = {}
     if status == "passed":
         try:
             if args.controls:
                 status, details = check_controls(args.controls, args.receiver_login, args.recipient_proof)
+            elif args.signed_preview:
+                status = signed_preview(args.signed_preview, args.session_run, args.receiver_login, args.recipient_proof)
             else:
                 status = native_verdict(args.native_run, args.receiver_login, args.recipient_proof)
         except inventory.InventoryError:
