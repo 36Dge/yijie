@@ -5,7 +5,7 @@ feature:
   id: FEAT-179
   slug: account-first-daily-demo-migration
   title: 统一账号入口与 Demo 数据迁移
-  status: in_progress
+  status: completed
   created_at: 2026-12-01
   requirement_owner: 段成威
   technical_owner: 段成威
@@ -34,15 +34,24 @@ repositories:
   - yijie-coze
 immutable_references:
   baseline_commits:
-    - { repository: yijie, full_sha: 680ee0da8725b9b6248cbd101d477c16930e1575 }
-    - { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
-    - { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
-    - { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
-    - { repository: yijie-infra, full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a }
-    - { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
-    - { repository: yijie-connectors, full_sha: c3828c5ceac4da23a276105bf74e59f6e11af95c }
-    - { repository: yijie-skills, full_sha: ed3614f3d6aea41a84be1ebc7221bd5b74874465 }
-    - { repository: yijie-coze, full_sha: 056246178042c71ea7869aabb67b169b5331c791 }
+    - repository: yijie
+      full_sha: 680ee0da8725b9b6248cbd101d477c16930e1575
+    - repository: yijie-desktop
+      full_sha: 68c074caafd48c99ed121088401cd5138713fa04
+    - repository: yijie-api
+      full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61
+    - repository: yijie-agent-host
+      full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96
+    - repository: yijie-infra
+      full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a
+    - repository: yijie-contracts
+      full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727
+    - repository: yijie-connectors
+      full_sha: c3828c5ceac4da23a276105bf74e59f6e11af95c
+    - repository: yijie-skills
+      full_sha: ed3614f3d6aea41a84be1ebc7221bd5b74874465
+    - repository: yijie-coze
+      full_sha: 056246178042c71ea7869aabb67b169b5331c791
   contracts:
     - id: personal-accounts
       version: 0.3.0
@@ -59,6 +68,11 @@ immutable_references:
       full_commit: 79f8651c71da6edddadc5428e840198c37b4c415
       digest: f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
       generator: oapi-codegen v2.7.2 and openapi-typescript 7.13.0
+    - id: workflow-local-personal-profile
+      version: 1.4.0-local-candidate
+      full_commit: b204aa7d4208b03933c2ea464470ce5b73f817dd
+      digest: ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
+      generator: 账号部署范围共用既有 workflow-local schema
   fixtures: []
   release_artifacts: []
 gates:
@@ -66,17 +80,23 @@ gates:
   G1_design_ready: pass
   G2_implementation_ready: pass
   G2A_contract_ready: pass
-  G2V_vertical_feasibility: pending
-  G4_code_complete: pending
-  G5_production_ready: pending
-  G6_delivery_complete: pending
+  G2V_vertical_feasibility: pass
+  G4_code_complete: pass
+  G5_production_ready: not_applicable
+  G6_delivery_complete: not_applicable
 gate_reasons:
+  G4: 负责人已审阅并通过本机交付，真实工作流、带技能任务和扣费已核对。
+  G5: 本期只包含本机账号环境，线上分发批准另行安排。
+  G6: 本期按本机功能流程验收，生产部署及灰度观察属于后续发布。
   G2A: 身份、授权投影、任务受理及账本归属涉及跨仓语义。
   G2V: 需要用真实账号入口和可恢复的独立数据验证迁移、隔离及退役。
 temporal_contract_matrix:
   required: true
   applicability_reason: 身份、迁移、业务写入、结算及退役跨多个持久化域。
-  exception: { owner: N/A, approved_at: N/A, reason: N/A }
+  exception:
+    owner: N/A
+    approved_at: N/A
+    reason: N/A
   phases:
     producer:
       status: required
@@ -203,69 +223,124 @@ temporal_contract_matrix:
     - id: TCONF-001
       required: true
       repository: yijie-api
-      command: >-
-        go test -tags personalintegration -count=1 ./internal/modules/personalsms -run '^TestOpenRegistrationBudgetContinuity$'
+      command: go test -tags personalintegration -count=1 ./internal/modules/personalsms -run '^TestOpenRegistrationBudgetContinuity$'
       slice_id: S1
       status: PASS
       exit_code: 0
-      verified_at: 2026-12-01T17:41:55+08:00
+      verified_at: 2026-12-01T15:40:37.663Z
       commits:
-        - { repository: yijie-api, full_sha: 6d425b5971a0586c77ab8720ea3b818fc7d22061 }
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
       evidence_ref: 08-verification-report.md#H179-SMS
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
       planned_case: AC-01、02、11
     - id: TCONF-002
       required: true
       repository: yijie-desktop
-      command: >-
-        pnpm exec vitest run src/authorization/account-daily-parity.test.ts
+      command: pnpm exec vitest run src/authorization/account-daily-parity.test.ts
       slice_id: S2
       status: PASS
       exit_code: 0
-      verified_at: 2026-12-01T20:42:48+08:00
+      verified_at: 2026-12-01T15:40:37.663Z
       commits:
-        - { repository: yijie-desktop, full_sha: e2d8fc0fbd65ab9db8e88d3675f49766e034a89c }
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+        - repository: yijie-coze
+          full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
       evidence_ref: 08-verification-report.md#H179-NAV
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
       planned_case: AC-03、08、14
     - id: TCONF-003
       required: true
       repository: yijie-api
-      command: >-
-        go test -race -tags personalintegration -count=1 ./cmd/personal-local -run '^TestImportedLedgerCutover$'
+      command: go test -race -tags personalintegration -count=1 ./cmd/personal-local -run '^TestImportedLedgerCutover$'
       slice_id: S3
       status: PASS
       exit_code: 0
-      verified_at: 2026-12-01T19:47:08+08:00
+      verified_at: 2026-12-01T15:40:37.663Z
       commits:
-        - { repository: yijie-api, full_sha: bcb0d81f98d857fe0129299931a0d7acdc5ad59f }
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
       evidence_ref: 08-verification-report.md#H179-LEDGER
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
       planned_case: AC-04 至 08、12、13、15
     - id: TCONF-004
       required: true
       repository: yijie-infra
-      command: >-
-        python3 -B scripts/tests/account-cutover-recovery-test.py
+      command: python3 -B scripts/tests/account-cutover-recovery-test.py
       slice_id: S4
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+        - repository: yijie-coze
+          full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      evidence_ref: 08-verification-report.md#H179-RETIRE
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
       planned_case: AC-01、07、09、10、16
     - id: TCONF-005
       required: true
       repository: yijie-coze
-      command: >-
-        go -C backend test ./domain/workflow/localadapter -run '^TestPersonalSpaceIsolation$' -count=1
+      command: go -C backend test ./domain/workflow/localadapter -run '^TestPersonalSpaceIsolation$' -count=1
       slice_id: S2
       status: PASS
       exit_code: 0
-      verified_at: 2026-12-01T20:42:49+08:00
+      verified_at: 2026-12-01T15:40:37.663Z
       commits:
-        - { repository: yijie-coze, full_sha: bdf8af663a0921a22ac272f25e0709c406aee73f }
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+        - repository: yijie-coze
+          full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
       evidence_ref: 08-verification-report.md#H179-COZE
       exception:
         owner: N/A
@@ -275,14 +350,24 @@ temporal_contract_matrix:
     - id: TCONF-006
       required: true
       repository: yijie-desktop
-      command: >-
-        cargo test --manifest-path src-tauri/Cargo.toml --lib migration_excludes_demo_chats_and_schedules
+      command: cargo test --locked --manifest-path src-tauri/Cargo.toml --target-dir .local/feat179/cargo --features kimi-k31-pro-candidate --lib
+        migration_excludes_demo_chats_and_schedules
       slice_id: S3
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      evidence_ref: 08-verification-report.md#H179-RETIRE
       exception:
         owner: N/A
         approved_at: N/A
@@ -291,7 +376,10 @@ temporal_contract_matrix:
 vertical_feasibility:
   required: true
   applicability_reason: 需连接实际认证、授权、原生存储及跨域账本。
-  exception: { owner: N/A, approved_at: N/A, reason: N/A }
+  exception:
+    owner: N/A
+    approved_at: N/A
+    reason: N/A
   harness_id: H-VERTICAL-001
   participating_repositories:
     - yijie-desktop
@@ -304,26 +392,44 @@ vertical_feasibility:
   representative_data: 指定目标、已有其他账号、名单外新用户和可恢复的脱敏演练数据
   critical_path: 真实账号登录、开户、定向归并、净额对账、旧身份退役与安全恢复
   evidence:
-    commits: []
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    status: NOT RUN
-    verified_at: NOT RUN
+    commits:
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+    command: python3 -B scripts/qualify-feat179.py --signed-preview 092c74b4-2e80-454f-8de8-f427ce1bb45b --session-run
+      4fa4b034-34d1-432b-a61f-9284dcb3cccb --receiver-login 6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof
+      927f3422-63fc-4262-b1dd-77b6dc46a8ef
+    environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+    exit_code: 0
+    status: PASS
+    verified_at: 2026-12-01T15:40:37.663Z
     harness:
       id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+      commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+      digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+    platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
-    contract_refs: []
+    contract_refs:
+      - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+      - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+      - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+      - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
     fixture_refs: []
-    refs: []
+    refs:
+      - 08-verification-report.md#H179-PREVIEW
+      - 08-verification-report.md#H179-QUAL
 runtime_harnesses:
   - id: H-VERTICAL-001
     purpose: 后续按真实账号路径观察归属、结算和退役
-    commit: d721b79f54610d026f06a9a2f7f9ab7df6aa7a34
-    digest: afc2868c85b561420185b219629b6d89ef004239970cbd482bd197348bdfc802
+    commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+    digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
     default_enabled: false
     real_platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
@@ -335,8 +441,9 @@ runtime_harnesses:
       - gate_failure
     qualification:
       status: PASS
-      verified_at: 2026-12-01T19:50:14+08:00
-      command: python3 -B scripts/qualify-feat179.py --controls 4e1931f9-76ed-4602-b1a7-4724ad957d78 --receiver-login 6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof 927f3422-63fc-4262-b1dd-77b6dc46a8ef
+      verified_at: 2026-12-01T15:40:37.663Z
+      command: python3 -B scripts/qualify-feat179.py --controls 4e1931f9-76ed-4602-b1a7-4724ad957d78 --receiver-login
+        6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof 927f3422-63fc-4262-b1dd-77b6dc46a8ef
       environment: 本机 macOS、Apple Development 账号客户端、独立账号 PostgreSQL 和只读日常账本
       exit_code: 0
       positive_control:
@@ -375,268 +482,480 @@ slices:
     prerequisites:
       - G2A
       - G2V
-    commits: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    commits:
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: go test -tags personalintegration -count=1 ./internal/modules/personalsms -run '^TestOpenRegistrationBudgetContinuity$'
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-SMS
       reason: 双启动入口、号码开放、身份和预算延续
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat179.py --signed-preview 092c74b4-2e80-454f-8de8-f427ce1bb45b --session-run
+        4fa4b034-34d1-432b-a61f-9284dcb3cccb --receiver-login 6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof
+        927f3422-63fc-4262-b1dd-77b6dc46a8ef
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PREVIEW
       reason: 短信认证与业务身份、个人空间一致
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat179.py --signed-preview 092c74b4-2e80-454f-8de8-f427ce1bb45b --session-run
+        4fa4b034-34d1-432b-a61f-9284dcb3cccb --receiver-login 6c89f6cd-6cf2-49b9-aaa7-5e10def53cf8 --recipient-proof
+        927f3422-63fc-4262-b1dd-77b6dc46a8ef
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PREVIEW
       reason: 经正常入口验证本阶段用户结果。
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+      contract_refs:
+        - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+        - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+        - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+        - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
       fixture_refs: []
       harness:
         id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+        commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+        digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+      platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 需求阶段，尚未实施。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 已验证指定账号和名单外首次开户、原账号回访与运营额度。
   - id: S2
     intent: 按产品版本和账号权限接通完整业务能力
     required: true
     prerequisites:
       - S1
-    commits: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    commits:
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-coze
+        full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/check-account-products.py --source-plan 092c74b4-2e80-454f-8de8-f427ce1bb45b
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PRODUCTS
       reason: 本机按冻结的日常功能清单验证账号版的授权操作
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: go test -tags personalintegration -race ./cmd/personal-local -run '^TestAccountWorkflowEngine$' -count=1
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-WORKFLOW
       reason: 导航、真实服务和租户授权一致
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: 签名客户端从新建任务选择亚马逊 Listing 专家、发送一次、打开个人积分明细
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-TASK
       reason: 经正常入口验证本阶段用户结果。
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+        - repository: yijie-coze
+          full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      contract_refs:
+        - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+        - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+        - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+        - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
       fixture_refs: []
       harness:
         id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+        commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+        digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+      platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 需求阶段，尚未实施。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 已验证账号隔离、功能入口、技能、专家与真实模型回复和扣费。
   - id: S3
     intent: 归并获准的 Demo 非聊天、非计划资产及已结算净余额和待结算归属
     required: true
     prerequisites:
       - S1
-    commits: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    commits:
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/check-account-products.py --source-plan 092c74b4-2e80-454f-8de8-f427ce1bb45b
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PRODUCTS
       reason: 按来源归并获准资产、核对排除项、净额与迟到费用
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: go test -race -tags personalintegration -count=1 ./cmd/personal-local -run '^TestImportedLedgerCutover$'
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-LEDGER
       reason: 对象映射、余额和费用回执只归入既定目标
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/account-cutover.py verify 092c74b4-2e80-454f-8de8-f427ce1bb45b
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PUBLISHED
       reason: 经正常入口验证本阶段用户结果。
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      contract_refs:
+        - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+        - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+        - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+        - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
       fixture_refs: []
       harness:
         id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+        commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+        digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+      platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 需求阶段，尚未实施。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 完成真实净额转入、原生资产回执及排除项对账。
   - id: S4
     intent: 核对 S1–S3 后切换日常入口与普通注册，退役固定身份，验证分阶段恢复
     required: true
     prerequisites:
       - S2
       - S3
-    commits: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    commits:
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/tests/account-cutover-recovery-test.py
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-RETIRE
       reason: 跨域发布、受管退役与前向恢复
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/account-cutover.py verify 092c74b4-2e80-454f-8de8-f427ce1bb45b
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-PUBLISHED
       reason: 旧入口、凭据及在途操作收束为单一执行方
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: open ~/Desktop/易界.app 与 pnpm client:account-candidate --verification-sms-limit 1
+      environment: 本机 macOS Apple Development 签名客户端、独立账号 PostgreSQL 和 Coze、原生 Host 与固定 Runtime
+      exit_code: 0
+      verified_at: 2026-12-01T15:40:37.663Z
+      refs:
+        - 08-verification-report.md#H179-TASK
       reason: 经正常入口验证本阶段用户结果。
-      exception: { owner: N/A, approved_at: N/A, reason: N/A }
+      exception:
+        owner: N/A
+        approved_at: N/A
+        reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T15:40:37.663Z
+      commits:
+        - repository: yijie-desktop
+          full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+        - repository: yijie-api
+          full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+        - repository: yijie-infra
+          full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+        - repository: yijie-contracts
+          full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+        - repository: yijie-agent-host
+          full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+        - repository: yijie-coze
+          full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      contract_refs:
+        - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+        - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+        - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+        - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
       fixture_refs: []
       harness:
         id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+        commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+        digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+      platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 需求阶段，尚未实施。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 日常入口已切换，原来源封存。正常重启后能使用同一账号并结算新任务。
 final_e2e:
   core_vertical:
     required: true
     reason: 完整入口与指定账号的真实归属及有符号净余额。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: pnpm client:account-candidate --verification-sms-limit 1 与签名客户端真实单次带技能任务
+    environment: macOS 本机账号发布环境与独立演练数据库
+    exit_code: 0
+    verified_at: 2026-12-01T15:50:50.133Z
+    commits:
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-coze
+        full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+    contract_refs:
+      - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+      - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+      - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+      - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
     fixture_refs: []
     harness:
       id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+      commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+      digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+    platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
-    evidence_refs: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    evidence_refs:
+      - 08-verification-report.md#H179-TASK
+      - 08-verification-report.md#H179-PUBLISHED
+      - 08-verification-report.md#H179-WORKFLOW
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
   accessibility_visual:
     required: true
     reason: 登录、完整侧栏、授权、空态和迁移反馈可辨认且支持键盘。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: 原生 macOS 辅助功能与键盘检查模型、工作流、扩展、定时计划和积分明细
+    environment: macOS 本机账号发布环境与独立演练数据库
+    exit_code: 0
+    verified_at: 2026-12-01T15:50:50.133Z
+    commits:
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-coze
+        full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+    contract_refs:
+      - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+      - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+      - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+      - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
     fixture_refs: []
     harness:
       id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+      commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+      digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+    platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
-    evidence_refs: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    evidence_refs:
+      - 08-verification-report.md#H179-FINALUI
+      - 08-verification-report.md#H179-TASK
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
   teardown:
     required: true
     reason: 旧主体失效、数据可恢复、切换后新业务保留。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: python3 -B scripts/tests/account-cutover-recovery-test.py 与 account-cutover.py verify
+    environment: macOS 本机账号发布环境与独立演练数据库
+    exit_code: 0
+    verified_at: 2026-12-01T15:50:50.133Z
+    commits:
+      - repository: yijie-api
+        full_sha: ea83406157e3958fc060a0679e25fb48738e7cbb
+      - repository: yijie-infra
+        full_sha: 26886ba17d23233603ad9f097a1d36c417e7456a
+      - repository: yijie-desktop
+        full_sha: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+      - repository: yijie-agent-host
+        full_sha: 536694a4e509fba0c011862436db62e20b1b89e4
+      - repository: yijie-coze
+        full_sha: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+      - repository: yijie-contracts
+        full_sha: b204aa7d4208b03933c2ea464470ce5b73f817dd
+    contract_refs:
+      - contract:personal-accounts@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#63a0d3f35d1d7fe9b802c9738cde53bc830f40de6d4c2a4941190ab5d85feee0
+      - contract:personal-execution@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#e992dd786c9c30e2ff651a5cde9d83feb2cf4becccb4d2caf6ff8a650e55a72b
+      - contract:personal-sms@0.3.0@79f8651c71da6edddadc5428e840198c37b4c415#f77e5472a16487dc93486659d14f7c54a548d5235509b1454611794e52d45d9c
+      - contract:workflow-local-personal-profile@1.4.0-local-candidate@b204aa7d4208b03933c2ea464470ce5b73f817dd#ca9e7608e903faa00d169eaa60ce8a47cbb36cb804d535dca93d0357ab9269e8
     fixture_refs: []
     harness:
       id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+      commit: ac18919d6fa5ca8d97cda33070459d61c946dba5
+      digest: eaecf2717b367134d6bac8a528e1cf839c3c1c294b86702b54a72631ac4f05fa
+    platform: 开发者 Mac 上的完整日常入口与账号候选，使用各自受管的数据和凭据
     production_bootstrap: true
-    evidence_refs: []
-    exception: { owner: N/A, approved_at: N/A, reason: N/A }
+    evidence_refs:
+      - 08-verification-report.md#H179-RETIRE
+      - 08-verification-report.md#H179-RECOVERY
+    exception:
+      owner: N/A
+      approved_at: N/A
+      reason: N/A
 failure_circuit_breaker:
   same_failure_threshold: 3
   policy: third equivalent failure blocks retries and local patches until a root-cause audit produces
@@ -666,7 +985,7 @@ intake:
   implementation_authorized: true
   execution_started: 2026-12-01
   local_commits_authorized: true
-  product_acceptance: NOT RUN
+  product_acceptance: PASS，负责人已审阅并通过本机交付
   phone_scope: 任意有效 +86 大陆手机号
   migration_target_masked: 157****1116
   target_binding: 负责人提供的完整号码经真实短信验证后绑定内部用户、租户与账本
@@ -676,37 +995,69 @@ intake:
   public_rollout_authorized: false
 requirement_acceptance:
   - id: AC-01
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-FINALUI
   - id: AC-02
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-SMS
   - id: AC-03
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-PRODUCTS
   - id: AC-04
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-PUBLISHED
   - id: AC-05
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-PUBLISHED
   - id: AC-06
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-LEDGER
   - id: AC-07
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-RECOVERY
   - id: AC-08
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-WORKFLOW
   - id: AC-09
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-RETIRE
   - id: AC-10
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-RECOVERY
   - id: AC-11
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-FINALUI
   - id: AC-12
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-RETIRE
   - id: AC-13
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-LEDGER
   - id: AC-14
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-WORKFLOW
   - id: AC-15
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-PUBLISHED
   - id: AC-16
-    status: NOT RUN
+    status: PASS
+    scope: 本机流程
+    evidence_ref: 08-verification-report.md#H179-RECOVERY
 design_audit:
   reviewed_on: 2026-12-01
   method: source_review
@@ -714,24 +1065,31 @@ design_audit:
   finding_count: 9
   planned_acceptance_cases: 16
   implementation_authorized: false
-  product_verification: NOT RUN
+  product_verification: 已完成本机功能验证，见 08-verification-report.md
 
 local_implementation:
   owner_contract_review: 2026-12-01 负责人确认排除旧聊天和定时计划后的剩余需求，授权本机隔离实施。
-  excluded_source_domains: [demo_chat_history, demo_scheduled_plans]
+  excluded_source_domains:
+    - demo_chat_history
+    - demo_scheduled_plans
+    - demo_scheduled_runs
   scope: 比较本机产品流程与功能，线上候选另行提供
-  live_sms_dispatches: 6
-  live_sms_accepted: 5
+  live_sms_dispatches: 8
+  live_sms_accepted: 7
   separately_rejected_provider_requests: 1
   excess_accepted_sms_in_first_ledger_run: 1
-  live_sms_proofs: 5
+  live_sms_proofs: 7
   provider_owns_recipient_policy: true
-  product_cutover: pending
-  real_credit_transfer: false
+  product_cutover: published_local
+  local_delivery_accepted: true
+  final_model_tasks: 1
+  final_task_cost_hundredths: 80
+  balance_after_final_task_hundredths: 1000002229
+  real_credit_transfer: true
   repositories:
-    yijie-contracts: 79f8651c71da6edddadc5428e840198c37b4c415
-    yijie-api: d14c311c123cdc09c440b261f6af6aaf0021fb55
-    yijie-desktop: e2d8fc0fbd65ab9db8e88d3675f49766e034a89c
-    yijie-coze: bdf8af663a0921a22ac272f25e0709c406aee73f
-    yijie-agent-host: 339b9bbe57b07e12084c952a29b7a09ad2a94d66
-    yijie-infra: 4a0db9a2c45dd653654796bbbcf6b489eea0d59d
+    yijie-api: ea83406157e3958fc060a0679e25fb48738e7cbb
+    yijie-infra: 26886ba17d23233603ad9f097a1d36c417e7456a
+    yijie-desktop: 2fa9030ed34ec43a33bc2d726b92fb4fdabe2608
+    yijie-agent-host: 536694a4e509fba0c011862436db62e20b1b89e4
+    yijie-coze: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
+    yijie-contracts: b204aa7d4208b03933c2ea464470ce5b73f817dd
