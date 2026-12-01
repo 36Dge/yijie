@@ -57,3 +57,7 @@
 收到需求方明确恢复指令后，从 G2V 继续。先核对上述 HEAD、四份契约锁和未提交工作区，在本机为 `ai.yijie.feat178.desktop`、`ai.yijie.feat178.sms-operator` 配置匹配的 Apple 开发签名与描述文件。入口支持 `FEAT178_DESKTOP_PROFILE`、`FEAT178_SMS_PROFILE` 指定本机描述文件路径。开发包位于 `yijie-desktop/.local/feat178/cargo/debug/bundle/macos/易界账号验证.app`。
 
 签名与受保护钥匙串预检通过后，通过本机原生安全弹窗配置阿里云短信服务，再完成单个授权号码的真实登录、开户、Host 绑定与正常退出。随后按 S1–S4 接通普通会话，用 A、B 两个明确授权的账号执行登录注册、任务与会话隔离、首登赠分、余额拦截与跨零结算的正式验收。[实施计划](07-implementation-plan.md) · [本机验收方案](06-test-plan.md)
+
+## 12 月 1 日中午恢复后的结果
+
+G2V 的四类失败对照和自然超时已验证，四个 G3 和 G4 均已通过。A 在普通签名客户端回访成功，原 Demo 可直接打开。两个客户端均正常退出，数据卷保留。真实 A/B 余额各为 30.00。本工作时段共占用两次短信请求额度，累计 13 次，付费模型调用为零。[复验结果](08-verification-report.md)

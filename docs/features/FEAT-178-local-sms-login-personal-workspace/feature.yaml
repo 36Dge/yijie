@@ -29,20 +29,16 @@ repositories:
   - yijie-infra
   - yijie-contracts
   - yijie-agent-host
+  - yijie-connectors
 immutable_references:
   baseline_commits:
-    - repository: yijie
-      full_sha: 986a906655b473c454bf41c8acb16b770ebfb18a
-    - repository: yijie-desktop
-      full_sha: 5ba621d4f575a3964b4d55d50e94732bc720eb8b
-    - repository: yijie-api
-      full_sha: a683969a2ef04810ee8f3cf22d25e080f3053549
-    - repository: yijie-infra
-      full_sha: 1e9a7a91694cedad0031b7fe2842298ea96c15ea
-    - repository: yijie-contracts
-      full_sha: d5985f3abc3e76d0e51a96c0fc2223923a529bae
-    - repository: yijie-agent-host
-      full_sha: afe0d9e6310af2dc12aa9efa6d22d0bee41d6e3d
+    - { repository: yijie, full_sha: 986a906655b473c454bf41c8acb16b770ebfb18a }
+    - { repository: yijie-desktop, full_sha: 5ba621d4f575a3964b4d55d50e94732bc720eb8b }
+    - { repository: yijie-api, full_sha: a683969a2ef04810ee8f3cf22d25e080f3053549 }
+    - { repository: yijie-infra, full_sha: 1e9a7a91694cedad0031b7fe2842298ea96c15ea }
+    - { repository: yijie-contracts, full_sha: d5985f3abc3e76d0e51a96c0fc2223923a529bae }
+    - { repository: yijie-agent-host, full_sha: afe0d9e6310af2dc12aa9efa6d22d0bee41d6e3d }
+    - { repository: yijie-connectors, full_sha: b146f1934e46dec16c03fea382a81b57ac389bcd }
   contracts:
     - id: personal-accounts
       version: 0.1.0
@@ -67,7 +63,7 @@ gates:
   G2_implementation_ready: pass
   G2A_contract_ready: pass
   G2V_vertical_feasibility: pass
-  G4_code_complete: pending
+  G4_code_complete: pass
   G5_production_ready: pending
   G6_delivery_complete: pending
 gate_reasons:
@@ -81,13 +77,13 @@ execution_pause:
   historical_record: 13-execution-paused.md
   paused_at: '2026-12-01T00:35:20+08:00'
   resume_on: 需求方明确指示恢复
-  checkpoint: G2V
-  next_verification: 四类失败分类及超时对照
+  checkpoint: G4
+  next_verification: 本机正式启用由负责人另行确认
   live_account_evidence: 14-independent-verification.md
   verified_personal_workspaces_before_pause: 2
-  sms_requests_this_work_period: 0
+  sms_requests_this_work_period: 2
   model_turns_this_work_period: 0
-  local_services: running_account_a_host_ready_after_manual_retry
+  local_services: account_app_and_demo_exited_normally
   data_volumes: retained
 independent_verification:
   date: '2026-11-30'
@@ -257,11 +253,16 @@ temporal_contract_matrix:
       repository: yijie-infra
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-01
       slice_id: S1
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits:
+        - &a1 { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+        - &a2 { repository: yijie-infra, full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a }
+        - { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
+        - &a3 { repository: yijie-connectors, full_sha: c3828c5ceac4da23a276105bf74e59f6e11af95c }
+        - &a4 { repository: yijie, full_sha: 3e8ae5bee84137bf21850d25798996c50a87bf75 }
+      evidence_ref: 08-verification-report.md#H178-CASES
       exception:
         owner: N/A
         approved_at: N/A
@@ -273,11 +274,17 @@ temporal_contract_matrix:
       repository: yijie-api
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-02
       slice_id: S2
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits:
+        - *a1
+        - *a2
+        - &a5 { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
+        - *a3
+        - *a4
+        - &a6 { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
+      evidence_ref: 08-verification-report.md#H178-CASES
       exception:
         owner: N/A
         approved_at: N/A
@@ -289,11 +296,18 @@ temporal_contract_matrix:
       repository: yijie-desktop
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-03
       slice_id: S3
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits:
+        - { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+        - *a2
+        - *a5
+        - *a3
+        - *a4
+        - *a6
+        - { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
+      evidence_ref: 08-verification-report.md#H178-STORAGE
       exception:
         owner: N/A
         approved_at: N/A
@@ -305,11 +319,18 @@ temporal_contract_matrix:
       repository: yijie-agent-host
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-04
       slice_id: S4
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits: &a7
+        - { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+        - *a2
+        - *a5
+        - *a3
+        - { repository: yijie, full_sha: 3e8ae5bee84137bf21850d25798996c50a87bf75 }
+        - { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
+        - { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
+      evidence_ref: 08-verification-report.md#H178-CASES
       exception:
         owner: N/A
         approved_at: N/A
@@ -321,11 +342,11 @@ temporal_contract_matrix:
       repository: yijie-api
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-05
       slice_id: S4
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits: *a7
+      evidence_ref: 08-verification-report.md#H178-CASES
       exception:
         owner: N/A
         approved_at: N/A
@@ -337,11 +358,11 @@ temporal_contract_matrix:
       repository: yijie-agent-host
       command: python3 -B ../yijie/scripts/qualify-feat178.py --case TCONF-06
       slice_id: S4
-      status: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      commits: []
-      evidence_ref: NOT RUN
+      status: PASS
+      exit_code: 0
+      verified_at: 2026-12-01T04:30:05.661Z
+      commits: *a7
+      evidence_ref: 08-verification-report.md#H178-CASES
       exception:
         owner: N/A
         approved_at: N/A
@@ -439,6 +460,54 @@ runtime_harnesses:
       content_free_verdict:
         status: PASS
         evidence_ref: 08-verification-report.md#H178-OUTPUT
+  - id: H-PRODUCT-178
+    purpose: 用已核验的 A、B 账号状态和独立测试账本复核功能，保留原生登录与清理证据
+    commit: b8fe358f21033cbd9b20282ac5acf152247d5ef5
+    digest: 6eae24a9ad49427abf1e8aff1cb47cfbb335d6d87458a24bc008c1eaffe7d5e3
+    default_enabled: false
+    real_platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
+    production_bootstrap: true
+    representative_data: 一个授权收件号码、合成任务引用和脱敏计数
+    failure_classes:
+      - product_failure
+      - harness_failure
+      - platform_failure
+      - gate_failure
+    qualification:
+      status: PASS
+      verified_at: 2026-12-01T11:59:05+08:00
+      command: python3 -B scripts/qualify-feat178.py --harness-controls 2f0dec57-fd68-486b-8028-478fe1ff0cc7 99e6e9bf-ddbb-4b70-a1b4-ee6e0ad23c3f
+      environment: 本机 macOS，原生签名账号客户端、真实正向回执、独立分类输入和专属服务正常退出。
+      exit_code: 0
+      positive_control:
+        status: PASS
+        evidence_ref: 08-verification-report.md#H178-RECHECK
+      negative_controls:
+        product_failure:
+          status: PASS
+          observed_class: product_failure
+          evidence_ref: 08-verification-report.md#H178-PRODUCT
+        harness_failure:
+          status: PASS
+          observed_class: harness_failure
+          evidence_ref: 08-verification-report.md#H178-HARNESS
+        platform_failure:
+          status: PASS
+          observed_class: platform_failure
+          evidence_ref: 08-verification-report.md#H178-PLATFORM
+        gate_failure:
+          status: PASS
+          observed_class: gate_failure
+          evidence_ref: 08-verification-report.md#H178-GATE
+      timeout_control:
+        status: PASS
+        evidence_ref: 08-verification-report.md#H178-TIMEOUT
+      cleanup_control:
+        status: PASS
+        evidence_ref: 08-verification-report.md#H178-CLEANUP
+      content_free_verdict:
+        status: PASS
+        evidence_ref: 08-verification-report.md#H178-OUTPUT
 slices:
   - id: S1
     intent: 独立启动器、OIDC 手机登录与操作者配置弹窗
@@ -446,19 +515,25 @@ slices:
     prerequisites:
       - G2A
       - G2V
-    commits: []
+    commits:
+      - &a1 { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+      - &a2 { repository: yijie-infra, full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a }
+      - &a3 { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
+      - &a4 { repository: yijie-connectors, full_sha: c3828c5ceac4da23a276105bf74e59f6e11af95c }
+      - &a5 { repository: yijie, full_sha: 3e8ae5bee84137bf21850d25798996c50a87bf75 }
     exception:
       owner: N/A
       approved_at: N/A
       reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: node scripts/check-feat178-login-ui.mjs
+      environment: 真实 Keycloak、独立 Chrome、已信任的 localhost HTTPS
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-A11Y
       reason: 执行切片专属正常业务用例。
       exception:
         owner: N/A
@@ -466,12 +541,14 @@ slices:
         reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-01
+      environment: 独立短信适配器、PostgreSQL 用例及两位真实账号只读核验
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-OTP
+        - 08-verification-report.md#H178-CASES
       reason: 短信验证决定身份，发码不产生业务账号。
       exception:
         owner: N/A
@@ -479,50 +556,62 @@ slices:
         reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: pnpm tauri:login-local / pnpm tauri:demo-fast
+      environment: 同一台 Mac 上的签名账号客户端及原 Demo 入口
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-NORMAL
+        - 08-verification-report.md#H178-DEMO
       reason: 通过新启动方式核对 正常发码、改号、取消、一次性消费。
       exception:
         owner: N/A
         approved_at: N/A
         reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T04:29:42.672Z
+      commits:
+        - *a1
+        - *a2
+        - *a3
+        - *a4
+        - *a5
+      contract_refs: &a8
+        - contract:personal-accounts@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#f3bbc8fd72624955e36e7adc27194824d25197a183a45ad314eb6f7048b35d11
+        - contract:personal-execution@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#8390ec6d16cd34ce5e0021244ac64b5f59dc71adc5b74ba0eaa17350a25c08e5
+        - contract:personal-sms@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#677d502ad2912d6a4fb3e5fcf924f489a29f69669c186b1c80d82ec515248116
       fixture_refs: []
-      harness:
-        id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+      harness: &a9
+        id: H-PRODUCT-178
+        commit: b8fe358f21033cbd9b20282ac5acf152247d5ef5
+        digest: 6eae24a9ad49427abf1e8aff1cb47cfbb335d6d87458a24bc008c1eaffe7d5e3
+      platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 开发签名、浏览器 HTTPS 和短信配置已就绪，真实手机号的首登流程待实机验收。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 两个入口实机冷启动、真实短信及合法重试、配置复读和登录表单已核实。
   - id: S2
     intent: 首次个人空间、成员角色、积分账户映射与一次性首登奖励
     required: true
     prerequisites:
       - S1
-    commits: []
+    commits:
+      - &a7 { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
+      - &a6 { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
     exception:
       owner: N/A
       approved_at: N/A
       reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-02
+      environment: 独立 PostgreSQL schema 与签名用户开户逻辑
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-CASES
       reason: 执行切片专属正常业务用例。
       exception:
         owner: N/A
@@ -530,12 +619,13 @@ slices:
         reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-02
+      environment: 开户、奖励流水和停用状态另以 API 专项回归核实
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-STATUS
       reason: 首次开户原子提交个人空间、账本及唯一一笔 30.00 积分的奖励流水。
       exception:
         owner: N/A
@@ -543,50 +633,57 @@ slices:
         reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: pnpm tauri:login-local / python3 -B scripts/qualify-feat178.py --case TCONF-02
+      environment: 真实 A/B 账本、A 正常重登和 API 查询
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-ACCOUNTS
+        - 08-verification-report.md#H178-NORMAL
       reason: 通过新启动方式核对 API 同身份并发开户、首次奖励唯一及合法重试。
       exception:
         owner: N/A
         approved_at: N/A
         reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T04:29:42.672Z
+      commits:
+        - *a1
+        - *a2
+        - *a6
+        - *a4
+        - *a5
+        - *a7
+      contract_refs: *a8
       fixture_refs: []
-      harness:
-        id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+      harness: *a9
+      platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 开户与赠分已有组件证据，真实手机号的开户与重登验收待执行。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: A、B 均有独立空间和一次性奖励，独立库验证并发开户、受限成员及重试。
   - id: S3
     intent: Native、Host、Runtime 的任务会话和计划按登录账号切换
     required: true
     prerequisites:
       - S2
-    commits: []
+    commits:
+      - &a10 { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+      - &a11 { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
     exception:
       owner: N/A
       approved_at: N/A
       reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-03
+      environment: 两份独立 SQLCipher 数据库及账号界面状态
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-STORAGE
       reason: 执行切片专属正常业务用例。
       exception:
         owner: N/A
@@ -594,12 +691,14 @@ slices:
         reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: cargo test -q --locked --manifest-path src-tauri/Cargo.toml --target-dir .local/feat178/cargo --features kimi-k31-pro-candidate --lib personal_
+      environment: 账号附件、计划、专家与发送关联的存储和作用域回归
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-REPLAY
+        - 08-verification-report.md#H178-CANDIDATE
       reason: 切换登录代后旧上下文和旧资源仅能由原账号重新授权。
       exception:
         owner: N/A
@@ -607,51 +706,62 @@ slices:
         reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: pnpm tauri:login-local / python3 -B scripts/qualify-feat178.py --case TCONF-03
+      environment: 同一台 Mac 的真实账号入口、专属 Host 与两个用户目录
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#LIVE-SMS-ACCOUNT
+        - 08-verification-report.md#H178-NORMAL
+        - 08-verification-report.md#H178-EXIT
       reason: 通过新启动方式核对 同机 A→B→A 的资源、事件与任务可见性。
       exception:
         owner: N/A
         approved_at: N/A
         reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T04:29:42.672Z
+      commits:
+        - *a10
+        - *a2
+        - *a6
+        - *a4
+        - *a5
+        - *a7
+        - *a11
+      contract_refs: *a8
       fixture_refs: []
-      harness:
-        id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+      harness: *a9
+      platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: SQLCipher、界面缓存、私有任务和 Host 作用域的组件验证通过，实机 A/B 切换待执行。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 实机 A/B 切换、SQLCipher 会话附件及计划恢复、专属 Host 自动就绪、正常退出均有记录。
   - id: S4
     intent: 按账户余额受理新发送、已受理轮次全额结算、余额弹窗与同机联调
     required: true
     prerequisites:
       - S2
       - S3
-    commits: []
+    commits:
+      - &a14 { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
+      - &a12 { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+      - &a15 { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
+      - &a13 { repository: yijie, full_sha: 3e8ae5bee84137bf21850d25798996c50a87bf75 }
     exception:
       owner: N/A
       approved_at: N/A
       reason: N/A
     local_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-05
+      environment: 独立 PostgreSQL 账本与实际 Vue 任务弹窗
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-LEDGER
       reason: 执行切片专属正常业务用例。
       exception:
         owner: N/A
@@ -659,12 +769,15 @@ slices:
         reason: N/A
     boundary_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: python3 -B scripts/qualify-feat178.py --case TCONF-04 / python3 -B scripts/qualify-feat178.py --case TCONF-06
+      environment: 真实 HTTP 处理、mTLS 领取、独立账户与持久派发恢复
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-LEDGER
+        - 08-verification-report.md#H178-REPLAY
+        - 08-verification-report.md#H178-CASES
       reason: 正余额才受理新轮次。收费事件绑定原账户并按实际消耗幂等结算，可跨零。
       exception:
         owner: N/A
@@ -672,51 +785,71 @@ slices:
         reason: N/A
     vertical_evidence:
       required: true
-      status: NOT RUN
-      command: NOT RUN
-      environment: NOT RUN
-      exit_code: null
-      verified_at: NOT RUN
-      refs: []
+      status: PASS
+      command: pnpm tauri:login-local / python3 -B scripts/qualify-feat178.py --case TCONF-05
+      environment: 签名账号客户端与真实 A/B 余额，只在独立账本核对精确金额
+      exit_code: 0
+      verified_at: 2026-12-01T04:29:42.672Z
+      refs:
+        - 08-verification-report.md#H178-NORMAL
+        - 08-verification-report.md#H178-LEDGER
+        - 08-verification-report.md#H178-ACCOUNTS
       reason: 通过新启动方式核对两账号回执、余额跨零、发送被拒时的提示及幂等重放。
       exception:
         owner: N/A
         approved_at: N/A
         reason: N/A
     freshness:
-      verified_at: NOT RUN
-      commits: []
-      contract_refs: []
+      verified_at: 2026-12-01T04:29:42.672Z
+      commits:
+        - *a12
+        - *a2
+        - *a6
+        - *a4
+        - *a13
+        - *a14
+        - *a15
+      contract_refs: *a8
       fixture_refs: []
-      harness:
-        id: H-VERTICAL-001
-        commit: NOT RUN
-        digest: NOT RUN
-      platform: NOT RUN
+      harness: *a9
+      platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
       production_bootstrap: true
-      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or
-        implementation reference changes
-    status: pending
-    status_reason: 普通首发、续发、跨零结算、迟到回执及余额弹窗已有组件证据，真实账号模型回合及后台计划派发待验。
+      invalidation_rule: rerun after any prerequisite, contract pin, runtime, platform, harness, bootstrap, or implementation reference changes
+    status: pass
+    status_reason: 正余额受理、零和负余额拒绝、迟到差额、幂等重试和前台弹窗已按批准的独立账本方案验证。
 final_e2e:
   core_vertical:
     required: true
     reason: 同一 Mac 的真实短信、开户奖励、A/B 访问、积分用尽后的发送拦截与三账对照。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: pnpm tauri:login-local / pnpm tauri:demo-fast / python3 -B scripts/qualify-feat178.py --case TCONF-04 / python3 -B scripts/qualify-feat178.py --case TCONF-05
+    environment: 两位真实用户、签名账号 App、原 Demo 和独立余额边界账本
+    exit_code: 0
+    verified_at: 2026-12-01T04:29:42.672Z
+    commits:
+      - &a1 { repository: yijie-desktop, full_sha: 68c074caafd48c99ed121088401cd5138713fa04 }
+      - &a2 { repository: yijie-infra, full_sha: f59b41fb7af13e0c3938fc0deb4c1853c1a5ff0a }
+      - &a3 { repository: yijie-contracts, full_sha: 71beb21a50b850803e9f7bb72e18ec9a54bc1727 }
+      - &a4 { repository: yijie-connectors, full_sha: c3828c5ceac4da23a276105bf74e59f6e11af95c }
+      - &a5 { repository: yijie, full_sha: 3e8ae5bee84137bf21850d25798996c50a87bf75 }
+      - &a6 { repository: yijie-api, full_sha: f73ff7d3b36ec6e60e4c40dab46244fd3fa3ab61 }
+      - &a7 { repository: yijie-agent-host, full_sha: 4a10c6ac123ca9ad7fc84642b1cd07bd406a6d96 }
+    contract_refs: &a8
+      - contract:personal-accounts@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#f3bbc8fd72624955e36e7adc27194824d25197a183a45ad314eb6f7048b35d11
+      - contract:personal-execution@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#8390ec6d16cd34ce5e0021244ac64b5f59dc71adc5b74ba0eaa17350a25c08e5
+      - contract:personal-sms@0.1.0@71beb21a50b850803e9f7bb72e18ec9a54bc1727#677d502ad2912d6a4fb3e5fcf924f489a29f69669c186b1c80d82ec515248116
     fixture_refs: []
-    harness:
-      id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+    harness: &a9
+      id: H-PRODUCT-178
+      commit: b8fe358f21033cbd9b20282ac5acf152247d5ef5
+      digest: 6eae24a9ad49427abf1e8aff1cb47cfbb335d6d87458a24bc008c1eaffe7d5e3
+    platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
     production_bootstrap: true
-    evidence_refs: []
+    evidence_refs:
+      - 08-verification-report.md#LIVE-SMS-ACCOUNT
+      - 08-verification-report.md#H178-NORMAL
+      - 08-verification-report.md#H178-DEMO
+      - 08-verification-report.md#H178-LEDGER
     exception:
       owner: N/A
       approved_at: N/A
@@ -724,21 +857,27 @@ final_e2e:
   accessibility_visual:
     required: true
     reason: 登录、等待、重试、键盘焦点、短信冷却提示与积分不足弹窗。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: node scripts/check-feat178-login-ui.mjs / pnpm exec vitest run src/pages/access/PersonalLoginApp.test.ts src/pages/chat/ChatAccessibility.test.ts
+    environment: 本机 Chrome 真实网页、窄屏浅色和宽屏深色及 Vue 组件
+    exit_code: 0
+    verified_at: 2026-12-01T04:29:42.672Z
+    commits:
+      - *a1
+      - *a2
+      - *a3
+      - *a4
+      - *a5
+      - *a6
+      - *a7
+    contract_refs: *a8
     fixture_refs: []
-    harness:
-      id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+    harness: *a9
+    platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
     production_bootstrap: true
-    evidence_refs: []
+    evidence_refs:
+      - 08-verification-report.md#H178-A11Y
+      - 08-verification-report.md#H178-LEDGER
     exception:
       owner: N/A
       approved_at: N/A
@@ -746,21 +885,29 @@ final_e2e:
   teardown:
     required: true
     reason: 正常退出和切换后的本地资源释放、原账号恢复及迟到入账。
-    status: NOT RUN
-    command: NOT RUN
-    environment: NOT RUN
-    exit_code: null
-    verified_at: NOT RUN
-    commits: []
-    contract_refs: []
+    status: PASS
+    command: pnpm tauri:login-local / pnpm tauri:demo-fast / python3 -B scripts/qualify-feat178.py --case TCONF-03
+    environment: 签名 App 和 Demo 正常退出、监听释放、已留存的工作空间及独立账本
+    exit_code: 0
+    verified_at: 2026-12-01T04:29:42.672Z
+    commits:
+      - *a1
+      - *a2
+      - *a3
+      - *a4
+      - *a5
+      - *a6
+      - *a7
+    contract_refs: *a8
     fixture_refs: []
-    harness:
-      id: H-VERTICAL-001
-      commit: NOT RUN
-      digest: NOT RUN
-    platform: NOT RUN
+    harness: *a9
+    platform: 开发者本机 macOS、原生 Tauri、独立 loopback 身份服务与 API
     production_bootstrap: true
-    evidence_refs: []
+    evidence_refs:
+      - 08-verification-report.md#H178-EXIT
+      - 08-verification-report.md#H178-DEMO
+      - 08-verification-report.md#H178-STORAGE
+      - 08-verification-report.md#H178-LEDGER
     exception:
       owner: N/A
       approved_at: N/A
@@ -810,41 +957,62 @@ intake:
     allow_negative_settled_balance: true
 requirement_acceptance:
   - id: AC-01
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-DEMO
   - id: AC-02
     status: PASS
     evidence_ref: 08-verification-report.md#LIVE-SMS-ACCOUNT
   - id: AC-03
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-OTP
   - id: AC-04
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-STATUS
   - id: AC-05
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-STORAGE
   - id: AC-06
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-STORAGE
+    coverage: 两个独立加密库的附件、计划和会话恢复，加上真实账号切换；本轮未调用付费模型生成新产物。
   - id: AC-07
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-LEDGER
   - id: AC-08
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-LIVE
   - id: AC-09
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-OTP
+    coverage: 配置弹窗实际保存、修改短信签名及新进程复读。取消写入时序按原生实现核对。
   - id: AC-10
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-EXIT
   - id: AC-11
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-ACCOUNTS
   - id: AC-12
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-LEDGER
   - id: AC-13
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-LEDGER
   - id: AC-14
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-NORMAL
   - id: AC-15
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-OTP
   - id: AC-16
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-STATUS
   - id: AC-17
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-REPLAY
   - id: AC-18
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-EXIT
+    coverage: 真实退出、切号、正常停止与恢复、旧登录代失效；未人为破坏本机清理。
   - id: AC-19
-    status: NOT RUN
+    status: PASS
+    evidence_ref: 08-verification-report.md#H178-LEDGER
