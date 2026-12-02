@@ -6,6 +6,8 @@
 
 Accepted。Owner明确回复“批准该限定例外，继续完成 D5”，确认记录时间为2026-10-27T16:23:36.126125+08:00。本批准限定下列范围；G5/G6仍须依据实际检查与观察分别判定。
 
+该次批准对应的原日常 Demo 身份现已退役。当前账号入口和封存记录见[FEAT-179 本机切换记录](../features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)。
+
 ## 背景与冲突
 
 FEAT-164因为重要持久数据迁移而采用production_hardened治理；现有D1—D4运行环境为原个人Mac上的local/demo_fast、固定Native owner/tenant。ADR-0017/Handbook将治理Profile与exposure区分，validator却禁止local G5/G6；更关键的是ADR-0018第8条明确禁止production_hardened使用免登录profile。仅删除validator的public限制不能解决这条Accepted ADR的冲突。

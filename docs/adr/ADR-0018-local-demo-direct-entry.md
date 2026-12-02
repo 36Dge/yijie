@@ -4,6 +4,8 @@
 
 Accepted
 
+本决策记录原本机 Demo 的身份与边界。2026 年 12 月该身份已退役，本机日常入口已切换至签名账号客户端。下列启动、验收与回滚条款仅记录当时的部署。[FEAT-179 本机切换记录](../features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
+
 ## 日期
 
 2026-08-23
@@ -18,7 +20,7 @@ FEAT-125 的“本地白名单”仍是 synthetic OIDC 登录：用户必须输�
 Keycloak、证书、Keychain、API tenant/capability projection 才能进入业务页面。它不是免登录机制。
 这使每次本地业务验证都可能先被认证环境阻断，与 ADR-0017 的 Demo 快速闭环目标冲突。
 
-本项目当前首先作为本地个人 Demo 使用。段成威明确要求：本地启动后，所有正常用户操作不再要求
+制定本决策时，项目首先作为本地个人 Demo 使用。段成威明确要求：本地启动后，所有正常用户操作不再要求
 任何登录交互，Desktop 直接进入 yijie 主页面；该规则是本地业务验证的最高优先级。
 
 ## Contract Impact

@@ -50,8 +50,7 @@ per-slice G3、runtime harness qualification、freshness、三项最终 E2E、fa
 9. 下列红线对两个 Profile 都强制：Contract First 权威源和 source-first、无影子 DTO、公开/生产服务端授权、
    secret/PII、安全审批与审计、已有工作区保护、真实命令/服务事实，以及 commit/push/tag/部署/付费/
     破坏性/生产写操作的明确授权。
-   `demo_fast + local` 的免登录直达例外由 ADR-0018 单独约束；它保留 native scope/context 边界，
-   不适用于 public/production。
+   ADR-0018 记录了原 Demo 的本机固定 scope，公开和生产环境始终沿用服务端鉴权。FEAT-179 完成本机账号切换后，桌面日常业务按账号权限验证。
 10. public Demo 最少验证服务端密钥、鉴权/数据边界、输入/文件/超时、付费成本上限、安全错误、
     最简恢复和公网 smoke。
 11. 付费用户、SLA、多租户/PII、重要持久数据、不可逆 migration、合规或组织级生产责任触发

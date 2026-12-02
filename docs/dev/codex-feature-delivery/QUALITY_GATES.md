@@ -23,7 +23,7 @@
 
 - [ ] 整个需求已实现，不是 mock-only 或 synthetic-only
 - [ ] 正常入口启动真实服务并观察到 ready
-- [ ] fresh local 启动无登录页/浏览器/账号密码，并直达业务主页面（ADR-0018）
+- [ ] 涉及本机桌面业务时，通过日常账号客户端进入该账号的工作空间与目标页面
 - [ ] 一次 fresh run 中全部 Must AC PASS
 - [ ] 真实 happy path 产生可观察/可保存结果
 - [ ] 一个代表性 failure/retry 行为正确

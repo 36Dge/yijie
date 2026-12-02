@@ -1,12 +1,14 @@
 # 易界项目 Codex 长期协作记忆
 
-## FEAT-179 账号候选开始实施（2026-12-01）
+## 日常入口已切换至账号版（2026-12-02）
 
-本机账号候选已开始联调。负责人确认开放任意有效 +86 手机号，Demo 已结算净余额并入指定目标账号的可用积分。完整业务入口、按账号隔离、原数据归并及旧身份退役的验收口径见 [FEAT-179 需求草案](../features/FEAT-179-account-first-daily-demo-migration/00-feature-brief.md)。初版源码审计覆盖账务净额、迟到费用、既有账号授权及切换恢复。旧会话续聊建议已由负责人后续决定取代。[审计记录](../features/FEAT-179-account-first-daily-demo-migration/11-design-audit.md)。两个真实账号已完成首次登录或回访；单号频率、并发及验证码结果遵从阿里云 PNVS。负责人追加排除 Demo 聊天历史和定时计划数据。日常切换与数据迁移进度见[实施验证](../features/FEAT-179-account-first-daily-demo-migration/08-verification-report.md)。
+负责人已签收 FEAT-179 本机交付。桌面及个人「应用程序」中的「易界.app」、`pnpm client:dev` 和 `pnpm tauri:dev` 均启动签名的手机号账号版。原 Demo 主体已退役，旧聊天与定时计划封存，获准资产和已结算积分归指定承接账号。[交付与验收](../features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
+
+日常账号窗口已接入 Vite，运行中支持 Vue、CSS 及可接收的 TypeScript 模块热更新。整页刷新限空闲登录页。Native、Host 和账号服务使用本机工作区代码，在正常退出重开后重新构建。下列较早条目记录各自日期的操作和证据。[日常启动说明](../../../yijie-desktop/docs/development-client.md)
 
 ## FEAT-178 手机号登录已结项（2026-12-01）
 
-需求负责人确认以 G4 本机功能验收关闭 FEAT-178，并移除本需求的 G5、G6 门禁。A、B 已完成真实短信登录、工作空间隔离及一次性赠分验收，原 Demo 免登录入口已验证。短信凭据由登录钥匙串保存，签名账号客户端继续使用 Data Protection Keychain。[结项记录](../features/FEAT-178-local-sms-login-personal-workspace/10-delivery-summary.md)
+需求负责人确认以 G4 本机功能验收关闭 FEAT-178，并移除本需求的 G5、G6 门禁。A、B 已完成真实短信登录、工作空间隔离及一次性赠分验收，当时的 Demo 免登录入口曾通过验证。短信凭据由登录钥匙串保存，签名账号客户端继续使用 Data Protection Keychain。[结项记录](../features/FEAT-178-local-sms-login-personal-workspace/10-delivery-summary.md)
 
 ## 连接器改动已提交推送并接入日常版本（2026-11-17）
 
@@ -100,7 +102,7 @@ Owner已接受并授权实现原生产物12格式、附件胶囊/预览保存，
 
 ## FEAT-164 最终已关闭（2026-10-28）
 
-Owner要求将最终审计落盘、本地提交并关闭需求，最新收口见[80](../features/FEAT-164-kimi-k31-pro-migration/80-final-audit-and-feature-closure.md)。S1—S4、D1—D5、原yijie-desktop实际主目录构建运行、已批准旧目录清理及79清理后8会话/11轮历史和正常退出验收完成，批准范围内无剩余步骤。feature.status保持completed，final_closure.status为closed；不是未完成验收的terminated。日常入口为原仓`pnpm daily:open --generation 20261028-02`，先正常退出后可追加`--pause-kimi`；旧daily-source无活动依赖，保全引用/归档/bundle、原工作、七账本和两预占保持。
+Owner要求将最终审计落盘、本地提交并关闭需求，最新收口见[80](../features/FEAT-164-kimi-k31-pro-migration/80-final-audit-and-feature-closure.md)。S1—S4、D1—D5、原yijie-desktop实际主目录构建运行、已批准旧目录清理及79清理后8会话/11轮历史和正常退出验收完成，批准范围内无剩余步骤。feature.status保持completed，final_closure.status为closed；不是未完成验收的terminated。该次验收使用原仓`pnpm daily:open --generation 20261028-02`，先正常退出后可追加`--pause-kimi`；旧daily-source无活动依赖，保全引用/归档/bundle、原工作、七账本和两预占保持。
 
 完整App正向never-sent取消仍NOT RUN，沿用Owner接受的安全分层替代；搜索答案正确性和亮暗/键盘/最小窗口专项永久移除，不补试、不冒充PASS。79是最新实际App运行证据，80仅文档与只读复核，0新增模型/产品/Runtime/workflow操作，不推送。此关闭不涵盖public/cloud/多人/签名发布、默认分支合并、其它需求或额外清理；下方历史续办状态不再是执行指令。
 

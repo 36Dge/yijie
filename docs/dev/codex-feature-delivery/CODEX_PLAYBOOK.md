@@ -23,7 +23,7 @@ G2V、harness、freshness 或 production evidence。
 2. 按技术依赖连续完成 provider/domain/storage/event/UI。
 3. 只补保护 Must AC 和核心错误语义的 focused tests。
 4. 完成后立即通过正常入口启动真实服务。
-   对 `demo_fast + local`，正常入口必须采用 ADR-0018 canonical direct-entry，不要求用户登录。
+   验证本机桌面业务时，从日常账号入口进入目标用户的工作空间，再执行所需操作。
 5. 执行真实 happy path、全部 Must AC 和一个 failure/retry。
 6. 有 Bug 就修复、重启、复测，直到一次 fresh run 全部通过。
 7. 记录 Artifact、实际命令、diff 和已知限制；不得把 mock 写成真实服务。

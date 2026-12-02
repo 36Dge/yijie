@@ -54,10 +54,7 @@
 实现完成后立即启动真实服务，不要停在“代码已写完”。
 ```
 
-`exposure=local` 的应用入口默认遵循 ADR-0018：使用 canonical `local + demo_fast` 启动器，自动建立
-固定本地身份/租户上下文，零登录交互并直达业务主页面。不得把手工输入白名单账号密码、启动
-Keycloak/OIDC 或先修认证测试环境当作正常 Demo 前置条件。进程间 token 与外部 Provider Key 可由
-本地服务自动管理，但不能进入 UI、日志或仓库。
+本机桌面业务从日常账号入口启动，使用经认证的个人租户和实际授权进入业务页面。Host 凭据及 Provider Key 由本地服务自动管理，但不能进入 UI、日志或仓库。
 
 ## 4. demo_fast：真实启动—修 Bug 循环
 
@@ -105,8 +102,7 @@ SLA、多租户/PII、重要持久数据、不可逆 migration 或合规责任�
 ## 8. 共同红线
 
 - 不伪造测试、调用、批准、commit、tag、部署或服务 ready。
-- 不提交 secret/PII；public/production 不绕过服务端授权、审批和审计。local direct-entry 只按
-  ADR-0018 在固定 native scope 内免用户登录。
+- 不提交 secret/PII；public/production 不绕过服务端授权、审批和审计。本机桌面业务沿用账号及工作空间的权限。
 - 不在未知 dirty worktree 上 reset、覆盖或批量格式化。
 - 不从 mock-only 绿色推断真实服务可用。
 - 不自动 commit、push、部署或执行超出授权的付费/破坏性操作。

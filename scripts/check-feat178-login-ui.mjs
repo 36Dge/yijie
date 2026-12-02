@@ -61,10 +61,9 @@ try {
     assert(!result.exceptionDetails, "login page check raised an exception");
     return result.result.value;
   };
-  const press = async (key, code) => {
+  const press = async (key, code, windowsVirtualKeyCode) => {
     for (const type of ["keyDown", "keyUp"]) {
-      const text = key === "Enter" && type === "keyDown" ? "\r" : "";
-      await tab("Input.dispatchKeyEvent", { type, key, code: key, text, windowsVirtualKeyCode: code });
+      await tab("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode });
     }
   };
   await tab("Page.navigate", { url: url.href });
@@ -84,17 +83,31 @@ try {
     await tab("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: color }] });
     assert(await evaluate("document.documentElement.scrollWidth <= innerWidth && send.disabled && login.disabled && !phone.value && !code.value"));
     await accessible();
-    for (const policy of ["用户协议", "隐私政策"]) {
-      const selector = '[data-policy="' + policy + '"]';
-      await evaluate("document.querySelector(" + JSON.stringify(selector) + ").focus()");
-      assert(await evaluate("document.activeElement.matches(" + JSON.stringify(selector) + ")"));
-      await press("Enter", 13);
-      assert.equal(await evaluate("document.querySelector('#policy[open] h2')?.textContent"), policy);
-      await accessible();
-      await press("Escape", 27);
-      assert(await evaluate("!document.querySelector('#policy').open && document.activeElement.matches(" + JSON.stringify(selector) + ")"));
+    const policies = await evaluate(`Array.from(document.querySelectorAll(".agreement .policy-name"), name => {
+      const rect = name.getBoundingClientRect();
+      return { name: name.textContent, x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+    })`);
+    assert.deepEqual(policies.map(policy => policy.name), ["用户服务协议", "隐私政策"]);
+    const loginUrl = await evaluate("location.href");
+    for (const checked of [false, true]) {
+      for (const { x, y } of policies) {
+        for (const type of ["mousePressed", "mouseReleased"]) {
+          await tab("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+        }
+        assert(await evaluate("location.href") === loginUrl);
+        assert.equal(await evaluate("agreement.checked"), checked);
+        assert(await evaluate(`!document.querySelector('dialog[open], [role="dialog"], [role="alert"], [role="tooltip"]') &&
+          Array.from(document.querySelectorAll('[role="status"]')).every(status => !status.textContent.trim())`));
+      }
+      await evaluate("code.focus()");
+      await press("Tab", "Tab", 9);
+      assert(await evaluate("document.activeElement === agreement"));
+      await press(" ", "Space", 32);
+      assert.equal(await evaluate("agreement.checked"), !checked);
+      await press("Tab", "Tab", 9);
+      assert(await evaluate("!document.activeElement.closest('.agreement')"));
     }
-    console.log(JSON.stringify({ width, height, color, keyboard_dialogs: 2, serious_or_critical: 0, sent_sms: false }));
+    console.log(JSON.stringify({ width, height, color, static_policy_names: policies.length, serious_or_critical: 0, sent_sms: false }));
   }
 } finally {
   await rpc("Browser.close");

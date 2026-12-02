@@ -12,7 +12,7 @@
 
 ## 2. 完整主流程
 
-1. `exposure=local`：通过 canonical demo_fast 启动器零登录交互直达业务主页面（ADR-0018）；不适用请说明。
+1. 涉及本机桌面体验时，从日常账号入口进入用户获准访问的业务页面。
 2. TBD
 
 ## 3. 交互与 UI
@@ -36,7 +36,7 @@
 
 - 受影响仓库：TBD
 - 真实入口/启动方式：TBD
-- local direct-entry、固定 scope 与 public/production 鉴权边界：TBD
+- 账号、租户、资源权限与公开环境鉴权边界：TBD
 - `contract-impact`：TBD
 - 权威契约源与 source-first 顺序：TBD
 - 数据、密钥、付费调用和外部写操作边界：TBD

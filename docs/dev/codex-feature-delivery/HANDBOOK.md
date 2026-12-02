@@ -10,7 +10,7 @@
 
 历史 schema v1/v2 保持原语义；schema v2 视为历史 `production_hardened`，不会自动降级为 Demo。
 
-`production_hardened + local` 同样执行完整 G0—G6。G5/G6 的部署、批准、回退与观察证据须对应实际本地范围；通过不构成公网、云端、多租户或签名发布授权。不能为通过校验把 local 改为 public，也不能用 Demo D4/DP 替代任一 G 门禁。公开暴露检查按实际 public 范围另行执行。2026-10-27 FEAT-164 D5 修正了校验器将 G5/G6 误限定为 public 的实现，与 ADR-0017 已接受的两维定义一致；完整生产链校验及审批要求保持不变。local G5/G6必须另有`local_release`，记录Accepted ADR、Owner/批准时点、single-owner-local-only范围、禁止公开激活及证据引用。ADR必须实际存在且Accepted，并用`local-activation-scope`标记明确当前Feature ID，不能复用其它需求的限定批准。既有免登录约束不自动放宽；FEAT-164仅按Owner已批准的ADR-0022适用限定例外。
+`production_hardened + local` 同样执行完整 G0—G6。G5/G6 的部署、批准、回退与观察证据须对应实际本地范围；通过不构成公网、云端、多租户或签名发布授权。不能为通过校验把 local 改为 public，也不能用 Demo D4/DP 替代任一 G 门禁。公开暴露检查按实际 public 范围另行执行。2026-10-27 FEAT-164 D5 修正了校验器将 G5/G6 误限定为 public 的实现，与 ADR-0017 已接受的两维定义一致；完整生产链校验及审批要求保持不变。local G5/G6必须另有`local_release`，记录Accepted ADR、Owner/批准时点、single-owner-local-only范围、禁止公开激活及证据引用。ADR必须实际存在且Accepted，并用`local-activation-scope`标记明确当前Feature ID，不能复用其它需求的限定批准。ADR-0022 记录了 FEAT-164 当时获准的本机单一身份。该 Demo 身份已退役。
 
 ## A. demo_fast：真实服务快速闭环
 
@@ -62,10 +62,7 @@ harness qualification、三项拆分 E2E、全仓 full-green、灰度、Dashboar
 
 ### A2. 真实服务启动与 Bug 循环
 
-`exposure=local` 默认先执行 ADR-0018 `local_demo_direct`：canonical launcher 自动绑定固定本地
-identity/tenant/capabilities、启动必要 sidecar 并进入首个业务主页面。正常 Demo 启动不得显示登录页、
-打开 OIDC 浏览器或要求账号密码。Host 内部 token 与 Provider Key 属于自动管理的机器凭据，不等于
-用户登录；public/production 不适用此例外。
+本机桌面业务从「易界.app」或 `pnpm client:dev` 启动账号客户端。用户经短信认证后在个人租户内操作，服务端授予的权限决定可访问的资源。Host 内部凭据及 Provider Key 由服务管理。纯服务需求使用对应服务的实际入口。
 
 ```text
 正常启动真实服务
@@ -96,7 +93,7 @@ synthetic Artifact、直接 seed Store 或第二个测试 App 不能满足 D4。
 ### A4. D4 完成标准
 
 - 正常本地启动命令和 readiness 成功；
-- fresh local 启动零登录交互，并直达实际业务主页面；
+- 本机桌面业务通过日常账号入口打开目标工作空间，并在该账号的权限范围内进入业务页面；
 - 所有 Must AC 在一次 fresh run 中 PASS；
 - 真实 happy path 产生可观察/可保存结果；
 - 一个代表性错误能正确提示并重试或恢复；

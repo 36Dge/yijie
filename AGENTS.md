@@ -26,7 +26,7 @@
 - 不提交真实 token、secret、cookie、access key、平台凭据、DSN、PII 或真实商家数据；
 - 不在 `yijie-codex` 中设计业务逻辑，不在 Agent Host 中重建完整 Agent 平台；
 - 不绕过 Contract First、public/production 服务端授权、审批、审计和日志脱敏要求；
-  `demo_fast + local` 仅可使用 ADR-0018 固定 native scope 的免登录直达；
+  本机日常验证使用已认证的个人账号及其工作空间权限；
 - 不在未更新 ADR、架构和相关仓库文档时改变跨仓职责或依赖方向。
 
 ## yijie-codex 能力强制复用
@@ -69,16 +69,13 @@ Accepted ADR-0017 建立双模式治理：
 - `exposure: public` 表示非本人或不可信客户端可以访问；`demo_fast` 在 D4 后还必须通过 DP 最小公开安全检查。
 - 付费用户、SLA、多租户/PII、重要持久数据、不可逆 migration、合规或组织级生产责任必须建立 `production_hardened`，不能用 DP 代替。
 - 历史 schema v1/v2 保持原语义；v2 继续视为生产加固包，不自动降级。D4/DP 不能换算成 G4/G5/G6。
-- `demo_fast + local` 默认按 ADR-0018 使用 canonical direct-entry：零登录页/浏览器/账号密码，自动建立
-  固定本地 identity/tenant/capability 并直达业务主页面；不得把白名单/OIDC/Keycloak 人工登录作为
-  正常本地业务验证前置条件。Host 内部 token 与 Provider Key 仍由进程自动管理。
+- `demo_fast` 表示交付方式。涉及桌面业务时，使用本机签名账号客户端，在当前账号已获授权的工作空间中验证。已退役 Demo 身份的固定 scope 只用于解释历史证据。[本机切换记录](docs/features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
 
 `demo_fast` 的固定执行方式是：一次补全产品逻辑、Must AC、交互和 UI → D0 → 整个需求连续实现（不建立治理切片）→ 正常入口启动真实服务 → 有 Bug 即修复、重启、复测 → 一次 fresh run 中 Must AC、真实 happy path 和代表性 failure/retry 全部通过 → D4。30/90/120/240 分钟时间盒用于决定何时扩大诊断、简化、登记非核心限制或缩小 MVP；16 小时未 D4 必须重新定范围。
 
 Profile 只裁剪治理与非必要生产加固，不改变以下红线：Contract First 权威源、public/production
 服务端授权、secret/PII、审批与审计、已有工作区保护、真实测试事实，以及
-commit/push/tag/部署/付费/破坏性/生产写操作的明确授权。local direct-entry 的唯一例外及边界由
-ADR-0018 冻结。
+commit/push/tag/部署/付费/破坏性/生产写操作的明确授权。
 
 ## Codex 多仓工作流程
 

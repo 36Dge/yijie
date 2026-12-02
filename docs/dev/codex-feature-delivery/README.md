@@ -20,8 +20,7 @@
 - 每次都分类 `contract-impact = none | additive | semantic | breaking`；契约变更先改权威源，不复制影子 DTO。
 - 不提交或输出 secret、token、PII；真实敏感数据、生产写入、破坏性操作和付费调用需要明确授权。
 - public/production 的身份、资源授权、租户、审批和审计仍由服务端权威控制，不能交给 UI 或 prompt。
-- `demo_fast + local` 默认采用 ADR-0018 `local_demo_direct`：native 固定本地 identity/tenant/capability，
-  无登录页、浏览器或账号密码并直达首个业务主页面；保留进程内 scope/context 校验，禁止扩散到公网。
+- 本机桌面业务通过签名账号客户端验证。用户经短信认证进入个人工作空间，权限和资源归属按账号核对。
 - 不覆盖用户已有改动，不用 mock/synthetic 结果冒充真实服务可用，不把未运行命令写成 PASS。
 - commit、push、tag、部署、公开暴露和生产迁移仍需明确授权。
 
@@ -65,7 +64,7 @@ FEAT-123-task-history-export/
 ```text
 一次补全业务逻辑、Must AC、交互与 UI 状态
   → D0
-  → local exposure 装配免登录 direct-entry 与真实主页面
+  → 本机桌面业务通过账号入口进入真实业务页面
   → 确认真正入口、官方 API 与 Contract First 顺序
   → 整体实现（不建立治理切片）
   → 启动真实服务

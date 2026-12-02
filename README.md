@@ -67,6 +67,10 @@ Contract & Infra Layer
 
 ## 本地启动
 
+使用易界时，双击桌面或个人「应用程序」中的「易界.app」，或在兄弟仓 `yijie-desktop` 运行 `pnpm client:dev`，进入短信账号版。[日常启动与代码更新](../yijie-desktop/docs/development-client.md)
+
+初始化多仓与通用开发依赖时使用：
+
 ```bash
 ./scripts/bootstrap.sh
 ./scripts/dev-up.sh

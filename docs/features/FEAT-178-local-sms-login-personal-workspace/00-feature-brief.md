@@ -2,14 +2,16 @@
 
 **已结项 · 2026 年 12 月 1 日。** A、B 已分别用真实短信登录并获各自的个人工作空间和一次性 30.00 积分。新版账号客户端在登录后自动连接任务服务，余额边界在独立测试账本验证。[结项决定](10-delivery-summary.md) · [验收记录](08-verification-report.md)
 
-## 两个入口
+FEAT-178 验收时账号版与 Demo 并行。随后 FEAT-179 将日常入口统一为账号版并退役旧身份。[当前交付](../FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
+
+## FEAT-178 验收时的两个入口
 
 | 使用场景 | 启动方式 | 用户看到什么 |
 | --- | --- | --- |
-| 日常本地 Demo | 已有 `pnpm tauri:dev` 或 `pnpm tauri:demo-fast` | 固定 Demo 身份直接进入“新建任务”，沿用原有任务、会话和余额。 |
+| 当时的本地 Demo | 当时的 `pnpm tauri:dev` 或 `pnpm tauri:demo-fast` | 固定 Demo 身份直接进入“新建任务”，沿用原有任务、会话和余额。 |
 | 验证注册与登录 | `pnpm tauri:login-local`，在 `yijie-desktop` 运行 | App 显示登录入口并打开系统浏览器中的易界登录页。输入 +86 手机号、获取短信验证码、点击“登录”，验证成功并开好个人空间后自动回到 App 的“新建任务”。 |
 
-新入口在同一台 Mac 上可反复验证 A、B 两个账号。每次启动都从登录页开始，退出账号也回到该页。一次登录只需一份验证码和一个“登录”提交按钮。登录业务状态以本次验证、开户事务和权限为准。采用系统浏览器承载手机号和验证码表单，以复用易界已有的 OIDC 原生登录。App 等待时可重新打开登录页或取消。[现有启动命令](../../../../yijie-desktop/package.json) · [本地免登录约定](../../adr/ADR-0018-local-demo-direct-entry.md) · [正式身份边界](../../adr/ADR-0012-authoritative-identity-tenant-and-permission-boundary.md)
+新入口在同一台 Mac 上可反复验证 A、B 两个账号。每次启动都从登录页开始，退出账号也回到该页。一次登录只需一份验证码和一个“登录”提交按钮。登录业务状态以本次验证、开户事务和权限为准。采用系统浏览器承载手机号和验证码表单，以复用易界已有的 OIDC 原生登录。App 等待时可重新打开登录页或取消。[当前启动命令](../../../../yijie-desktop/package.json) · [原 Demo 身份约定](../../adr/ADR-0018-local-demo-direct-entry.md) · [正式身份边界](../../adr/ADR-0012-authoritative-identity-tenant-and-permission-boundary.md)
 
 ## 第一次登录有什么
 
