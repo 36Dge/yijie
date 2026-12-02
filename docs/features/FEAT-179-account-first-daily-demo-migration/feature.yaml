@@ -1105,3 +1105,16 @@ local_implementation:
       yijie-api: 77d019fa7af8595a0aa2257c2600a804febfc6e2
       yijie-infra: fd84b3fae244d96abb81e90681e8b8ee3df08338
       yijie-desktop: 60493ee1fa04773bf32f5131e9c105a70a55cedb
+  daily_identity_parity_2026_12_02:
+    status: verified_local
+    evidence_ref: 08-verification-report.md#H179-DAILY-IDENTITY-PARITY
+    scope: [runtime_permissions, first_and_followup_turns, platform_media, schedule_drafts, provider_reasoning_display, turn_credits, provider_sms_policy]
+    live_account_turns: 4
+    live_generated_images: 1
+    live_generated_videos: 1
+    settled_points_hundredths: [472, 14424, 6, 102]
+    signed_account_build: 615bf75ab9febf1523cb96614a48ab2d606aa8413cec552659e62be9059a77ba
+    repositories:
+      yijie-desktop: 6f6c0acd78204c815296a9312e311ab53888ff24
+      yijie-agent-host: 6c62abb924c91154fcbfbc6b46fef7025ae5b30c
+      yijie-api: dfc2c1440df81d88389ecbd72ceb927621d35ecc
