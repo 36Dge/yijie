@@ -1093,3 +1093,15 @@ local_implementation:
     yijie-agent-host: 536694a4e509fba0c011862436db62e20b1b89e4
     yijie-coze: d83f4d1181ff293432c4b648c79b5c6b4f4d4d7e
     yijie-contracts: b204aa7d4208b03933c2ea464470ce5b73f817dd
+  audit_followup_2026_12_02:
+    scope: [account_default_entry, durable_handover_recovery, personal_permission_copy]
+    status: verified_local
+    evidence_ref: 08-verification-report.md#H179-LOCAL-RECOVERY-V2
+    signed_account_build: c3e0fb73335290737259bd245d65c30e34c4dc8d1b8b781209f37dfc6486bc76
+    live_sms: 0
+    live_model_tasks: 0
+    repositories:
+      yijie-contracts: 3470af8a0e29a7cfc8ff5aee436afb972a136415
+      yijie-api: 77d019fa7af8595a0aa2257c2600a804febfc6e2
+      yijie-infra: fd84b3fae244d96abb81e90681e8b8ee3df08338
+      yijie-desktop: 60493ee1fa04773bf32f5131e9c105a70a55cedb

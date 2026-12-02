@@ -142,3 +142,24 @@ Coze `bdf8af663a0921a22ac272f25e0709c406aee73f` 的原有领域适配器现可�
 ## 本机签收
 
 负责人已审阅并通过本机交付。编辑器窗口正常返回、关闭计划的保存和删除、最终签名应用的真技能任务与 −0.80 积分均有操作记录。四个切片通过本机 G3，整体按 G4 验收。两轮最新的短信登录各有一条单独授权并经数据库核验的供应商发送。真实模型任务只有最后一次。本期交付未涉及生产分发或真实第三方商户重新授权。
+
+
+## 2026 年 12 月 2 日三项审计修复
+
+<!-- evidence: H179-LOCAL-RECOVERY-V2 -->
+
+| 交付项目 | 验证方式与结果 |
+| --- | --- |
+| 账号默认入口 | 无迁移标记的临时安装目录与已迁移目录分别运行启动器路由用例，均选择同一账号客户端。两个日常 pnpm 命令共用该入口。兼容账号 CLI 通过正常构建入口生成客户端。桌面和「应用程序」快捷方式均指向已校验的项目启动器。 |
+| 长期复核与中断恢复 | 临时 PostgreSQL 实例中短信验证记录为 0，旧来源离线。按持久安装、受让人、审批清单和实际账本核对成功，保留迁移后的新费用。在独立账号 schema 中验证接收方暂存时受限、另一账号可受理任务；提交后可以恢复缺失的本地公布回执，重复恢复仍只有一笔转入。Native 用例分别检查封存前的两个账号、暂存完成和公布完成。页面用例验证承接方能用当前登录重试。 |
+| 聊天权限提示 | 两个正式聊天入口均使用账号模式说明。组件验证菜单、二次确认、风险勾选及取消。确认页说明写入范围为所选工作空间，直接联网关闭，受管工具使用各自授权。Host 的个人权限策略定向测试通过。 |
+
+真实批次使用 Infra 的 `scripts/account-cutover.py verify` 做只读复核。原 Demo 数据库保持关闭。账号账本和封存来源一致，原 6 笔流水对应的公布余额为 **10,000,023.09** 积分。此数值是迁移公布时的余额。本轮真实短信、真实模型任务和重复资金转入次数均为 0。
+
+可复查的定向检查：
+
+- Desktop 的 `python3 -B scripts/tests/development-client-test.py` 通过 9 项。`ChatPermissionControl.test.ts` 与 `PersonalLoginApp.test.ts` 通过 16 项，Vue 类型检查及定向 ESLint 通过。Rust 的 `account_handover_blocks_only_its_recipient_until_retired` 通过。
+- Infra 的 `python3 -B scripts/tests/account-long-term-review-test.py` 在私有 Unix socket 的临时 PostgreSQL 上完成，随后正常关闭。API 的 `TestCutoverWaitAndConcurrentReceipts`、`TestCutoverResumeCommittedAccount`、`TestImportedLedgerCutover` 使用 `-race -tags personalintegration` 通过。
+- `pnpm tauri:login-local --build-only` 成功。Apple Development 签名制品目录标识为 `c3e0fb73335290737259bd245d65c30e34c4dc8d1b8b781209f37dfc6486bc76`，已通过严格签名校验。三个消费者固定同一份本机恢复契约并核对摘要。此次采用组件、原生、数据库和制品验证，未再次执行真实短信登录。
+
+本地版本为 Desktop `60493ee1fa04773bf32f5131e9c105a70a55cedb`，API `77d019fa7af8595a0aa2257c2600a804febfc6e2`，Infra `fd84b3fae244d96abb81e90681e8b8ee3df08338`，Contracts `3470af8a0e29a7cfc8ff5aee436afb972a136415`。
