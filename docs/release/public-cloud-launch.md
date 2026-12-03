@@ -1,6 +1,6 @@
 # 易界 macOS 客户端公网部署与发布手册
 
-目标是让普通 Apple Silicon Mac 用户从 `foryj.com` 下载安装易界。运营方已准备域名和 Apple 开发者账号，已开通 Kimi、MiniMax、生图和生视频。官网现由 ChatGPT 托管，拟迁到 Cloudflare。以下采用 Cloudflare 国际网络发布官网和下载、阿里云中国香港运行后台的参考方案。适用用户包括中国大陆 +86 用户。采购规格是小规模首发建议，待用目标账号核价并在公网预发实测。更新于 2026 年 12 月 2 日。
+目标是让普通 Apple Silicon Mac 用户从 `foryj.com` 下载安装易界 AI。运营方已准备域名和 Apple 开发者账号，已开通 Kimi、MiniMax、生图和生视频。官网现由 ChatGPT 托管，拟迁到 Cloudflare。以下采用 Cloudflare 国际网络发布官网和下载、阿里云中国香港运行后台的参考方案。适用用户包括中国大陆 +86 用户。采购规格是小规模首发建议，待用目标账号核价并在公网预发实测。更新于 2026 年 12 月 2 日。
 
 **上线的判据是开发者的 Mac 关机后，另一台普通 Mac 仍能从官网下载易界，用真实手机号登录，完成真实任务，看到结果和正确积分流水。** 第三节说明备案与访问，第五至八节说明部署和分发。采购看第四节，按仓执行与勾选看配套的[工程待办与验收清单](mac-cloud-implementation-checklist.md)。
 
@@ -153,7 +153,7 @@ test "$dmg_status" = 200
 2. 在干净的 macOS 构建环境执行正式 release 构建，装入固定版本和架构匹配的 Host、Runtime、必要 worker、技能、专家、文档工具和字体。随包或通过单独签名的资源包交付约定能力。移走对源码兄弟目录、开发机钥匙串、手工配置、Docker 和包管理器的依赖。将生产 API/issuer、更新公钥等公开配置写入发行构建。
 3. 使用 **Developer ID Application**、Hardened Runtime、可信时间戳和匹配 entitlement 对新构建的嵌套组件及 App 从内到外签名，再制作 DMG、向 Apple 公证、装订公证票据，保存公证结果及 SHA-256。对网站最终下载的同一文件做 Gatekeeper 首开验证。构建机采用受控 macOS CI 即可。[Apple 公证流程](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) · [Tauri macOS 签名](https://v2.tauri.app/distribute/sign/macos/)
 4. 接入并测试 Tauri 更新器。在 App 内固定更新公钥和 HTTPS 更新地址，生产流水线保管独立的更新私钥。macOS 更新归档及其签名和官网下载 DMG 是不同制品。先上传全部版本化文件，再发布含版本、架构、下载 URL 和签名的更新清单。正式更新前实测从上一受支持版本升级，确认登录、钥匙串、历史和 sidecar 仍可用。[Tauri 更新器](https://v2.tauri.app/plugin/updater/)
-5. 将官网现有下载按钮接到对应版本的 DMG，显示系统要求、版本、发布日期、安装步骤、隐私条款、更新说明和支持入口。生产后端就绪且灰度验收通过后开放。用户的操作应当只有 **下载 DMG → 拖入“应用程序” → 打开易界 → 短信登录 → 开始任务**。
+5. 将官网现有下载按钮接到对应版本的 DMG，显示系统要求、版本、发布日期、安装步骤、隐私条款、更新说明和支持入口。生产后端就绪且灰度验收通过后开放。用户的操作应当只有 **下载 DMG → 拖入“应用程序” → 打开易界 AI → 短信登录 → 开始任务**。
 
 ## 八　公网验收与开放流量
 

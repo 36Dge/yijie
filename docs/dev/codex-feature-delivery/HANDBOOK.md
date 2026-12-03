@@ -62,7 +62,7 @@ harness qualification、三项拆分 E2E、全仓 full-green、灰度、Dashboar
 
 ### A2. 真实服务启动与 Bug 循环
 
-本机桌面业务从「易界.app」或 `pnpm client:dev` 启动账号客户端。用户经短信认证后在个人租户内操作，服务端授予的权限决定可访问的资源。Host 内部凭据及 Provider Key 由服务管理。纯服务需求使用对应服务的实际入口。
+本机桌面业务从「易界 AI.app」或 `pnpm client:dev` 启动账号客户端。用户经短信认证后在个人租户内操作，服务端授予的权限决定可访问的资源。Host 内部凭据及 Provider Key 由服务管理。纯服务需求使用对应服务的实际入口。
 
 ```text
 正常启动真实服务

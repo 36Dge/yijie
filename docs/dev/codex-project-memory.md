@@ -2,7 +2,7 @@
 
 ## 日常入口已切换至账号版（2026-12-02）
 
-负责人已签收 FEAT-179 本机交付。桌面及个人「应用程序」中的「易界.app」、`pnpm client:dev` 和 `pnpm tauri:dev` 均启动签名的手机号账号版。原 Demo 主体已退役，旧聊天与定时计划封存，获准资产和已结算积分归指定承接账号。[交付与验收](../features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
+负责人已签收 FEAT-179 本机交付。桌面及个人「应用程序」中的「易界 AI.app」、`pnpm client:dev` 和 `pnpm tauri:dev` 均启动签名的手机号账号版。原 Demo 主体已退役，旧聊天与定时计划封存，获准资产和已结算积分归指定承接账号。[交付与验收](../features/FEAT-179-account-first-daily-demo-migration/10-delivery-summary.md)
 
 日常账号窗口已接入 Vite，运行中支持 Vue、CSS 及可接收的 TypeScript 模块热更新。整页刷新限空闲登录页。Native、Host 和账号服务使用本机工作区代码，在正常退出重开后重新构建。下列较早条目记录各自日期的操作和证据。[日常启动说明](../../../yijie-desktop/docs/development-client.md)
 

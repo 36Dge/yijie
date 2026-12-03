@@ -26,9 +26,9 @@ cd yijie
 
 该命令启动 `../yijie-infra/docker-compose.local.yml` 中的 PostgreSQL、Redis 和 pgvector。
 
-## 日常打开易界
+## 日常打开易界 AI
 
-打开桌面「易界.app」，或在 `yijie-desktop` 运行 `pnpm client:dev`。日常账号窗口会加载本机保存的 Vue、CSS 及可热更新的前端模块。Native 和服务端代码改动需正常退出再打开。[账号启动与代码更新](../../../yijie-desktop/docs/development-client.md)
+打开桌面「易界 AI.app」，或在 `yijie-desktop` 运行 `pnpm client:dev`。日常账号窗口会加载本机保存的 Vue、CSS 及可热更新的前端模块。Native 和服务端代码改动需正常退出再打开。[账号启动与代码更新](../../../yijie-desktop/docs/development-client.md)
 
 ## 各服务的独立开发入口
 
