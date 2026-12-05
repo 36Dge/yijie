@@ -1,5 +1,7 @@
 # 易界 macOS 客户端公网部署与发布手册
 
+**本轮百人公测可以省去 Coze 工作流引擎、MySQL、Redis 和工作流对象存储（MinIO）。** 2026 年 12 月 5 日，本机签名客户端在四项服务全程停机时完成店铺展示、节点编辑和连线，正常退出重开后仍只有原来的 8 项示例。公测画布由账号 API 分发静态文件，账号、身份和积分继续使用 PostgreSQL。[实机结果与验收证据](public-beta-100.md#店铺与临时画布实测)
+
 目标是让普通 Apple Silicon Mac 用户从 `foryj.com` 下载安装易界 AI。运营方已准备域名和 Apple 开发者账号，已开通 Kimi、MiniMax、生图和生视频。官网现由 ChatGPT 托管，拟迁到 Cloudflare。以下采用 Cloudflare 国际网络发布官网和下载、阿里云中国香港运行后台的参考方案。适用用户包括中国大陆 +86 用户。采购规格是小规模首发建议，待用目标账号核价并在公网预发实测。更新于 2026 年 12 月 2 日。
 
 **上线的判据是开发者的 Mac 关机后，另一台普通 Mac 仍能从官网下载易界，用真实手机号登录，完成真实任务，看到结果和正确积分流水。** 第三节说明备案与访问，第五至八节说明部署和分发。采购看第四节，按仓执行与勾选看配套的[工程待办与验收清单](mac-cloud-implementation-checklist.md)。
@@ -28,7 +30,7 @@
 | 对外功能 | 对应准备和完成条件 |
 | --- | --- |
 | 手机号、个人空间、文本任务和积分 | 生产身份服务、号码认证、账号 API、PostgreSQL、受控设备执行入口和至少一个真实模型端点。这是第一条应该在公网预发打通的链路。 |
-| 工作流和 Coze 画布 | 部署项目适配过的 Coze 镜像、编辑器资源和账号 API 的工作流模块。账号版还用到 MySQL、Redis 和 MinIO 对象存储。可用托管 MySQL、Redis 兼容服务替换对应依赖。选 OSS 替换 MinIO 时，先实测实际读写、签名、过期链接和历史资源访问。用两个账号分别创建、保存、运行、重开工作流，核对空间归属。[账号工作流装配](../../../yijie-api/cmd/personal-local/workflows.go) · [实际依赖](../../../yijie-infra/compose/workflow-account.yml) · [OSS 的 S3 兼容范围](https://help.aliyun.com/zh/oss/developer-reference/compatibility-with-amazon-s3) |
+| 持久化工作流（扩展方案） | 部署项目适配过的 Coze 镜像、编辑器资源和账号 API 的工作流模块。账号版还用到 MySQL、Redis 和 MinIO 对象存储。可用托管 MySQL、Redis 兼容服务替换对应依赖。选 OSS 替换 MinIO 时，先实测实际读写、签名、过期链接和历史资源访问。用两个账号分别创建、保存、运行、重开工作流，核对空间归属。[账号工作流装配](../../../yijie-api/cmd/personal-local/workflows.go) · [实际依赖](../../../yijie-infra/compose/workflow-account.yml) · [OSS 的 S3 兼容范围](https://help.aliyun.com/zh/oss/developer-reference/compatibility-with-amazon-s3) |
 | 店铺和连接器 | 为每个承诺的平台核对应用审核、回调域名、商用授权、配额、数据范围。商户本人授权，凭据归 Connectors，执行前核权，需要审批的动作保留原生审批及服务端校验。逐个平台用真实授权读出本店数据并验证撤销。当前店铺示例报表在上线文案和界面中应标清。[连接器职责](../adr/ADR-0021-local-market-connector-authority.md) · [实际账号验收](../features/FEAT-179-account-first-daily-demo-migration/08-verification-report.md) |
 | 图片、视频、联网检索 | 分别核对供应商资质、地区、并发、计价、限额、内容标识和隐私条件。检索依照现有设计由 Connectors 服务端持钥。媒体异步任务要能凭原任务号查询、取消本地等待、交付和保存，避免重复创建及计费。[内置媒体](../adr/ADR-0025-builtin-media-mcp.md) · [内置视频](../adr/ADR-0026-builtin-video-mcp.md) · [网页检索](../adr/ADR-0027-builtin-web-retrieval.md) |
 | 技能、专家、文档生成和定时任务 | 打包已准许分发的技能、专家和文档工具、字体及许可证，在无开发工具的 Mac 上打开真实产物。定时任务沿用本机运行条件，说明合盖、退出、关机对执行的影响。[文档运行环境](../adr/ADR-0024-managed-document-capabilities.md) · [技能发布](skills-release.md) |
@@ -62,10 +64,10 @@
 | 验证登录 | Keycloak。打包易界短信插件及品牌登录页。正式双实例验证会话共享和节点发现。 | 2 核 / 4 GB | 1 | 2 |
 | 验证登录 | 私网短信适配器。连接 PNVS 发码、核验和记发送预算。 | 0.5 核 / 1 GB | 1 | 2 |
 | 接四种模型 | 一个新建的云端模型接入服务，共用一套鉴权、受理与用量核对，内部分四类适配。API 提供用户访问入口。 | 1 核 / 2 GB | 1 | 2 |
-| 开放工作流 | 易界 Coze 工作流引擎。账号版工作流 API 已挂在账号服务上，随该服务部署编辑器资源。 | 2 核 / 4 GB | 1 | 2 |
+| 开放持久化工作流时 | 为需要保存草稿、版本和执行记录的扩展方案部署 Coze 工作流引擎。 | 2 核 / 4 GB | 1 | 2 |
 | 开放内置网页检索 | `yijie-connectors/cmd/web-executor` 与其 Linux worker，由账号 API 通过私网委派。按已取得的检索权限启用。 | 1 核 / 2 GB | 1 | 2 |
 
-单环境合计为 **仅登录预发 3 个实例，含四种模型 4 个，另含工作流和网页检索 6 个**。按表中双副本运行的正式环境分别为 6、8、12 个实例。数据库迁移是一次性作业。用户 Mac 上的 Agent Host 和 Codex Runtime 随安装包分发，实例数无需按用户人数采购。正式双副本需实际分散到可用区，并验证滚动发布、数据库连接池和模型并发上限。[账号服务](../../../yijie-api/cmd/personal-local/main.go) · [账号工作流](../../../yijie-api/cmd/personal-local/workflows.go) · [网页执行进程](../../../yijie-connectors/cmd/web-executor/main.go)
+单环境合计为 **仅登录预发 3 个实例，含四种模型 4 个，另含持久化工作流和网页检索 6 个**。按表中双副本运行的正式环境分别为 6、8、12 个实例。数据库迁移是一次性作业。用户 Mac 上的 Agent Host 和 Codex Runtime 随安装包分发，实例数无需按用户人数采购。正式双副本需实际分散到可用区，并验证滚动发布、数据库连接池和模型并发上限。[账号服务](../../../yijie-api/cmd/personal-local/main.go) · [账号工作流](../../../yijie-api/cmd/personal-local/workflows.go) · [网页执行进程](../../../yijie-connectors/cmd/web-executor/main.go)
 
 ### 配套资源与开通时点
 
@@ -82,7 +84,7 @@
 | 登录预发 | 既有阿里云号码认证 PNVS、配套签名和模板、按条预算 | 使用现有能发码的服务资料，核实获准的生产用途、+86 模板、香港服务端调用条件、限频和余量。发送和校验走各自接口。[PNVS 登录短信](https://help.aliyun.com/zh/pnvs/user-guide/sms-authentication-service/) |
 | 构建与分发 | Linux 构建执行器和 macOS 构建/签名环境各 1 个通路 | 有现成设备或 CI 可复用，按需付构建分钟。Apple 开发者账号已具备，需准备分发证书、对应授权和更新签名密钥。 |
 | 模型联调 | 已开通的 Kimi、MiniMax、图像、视频四项 | 复用现有供应商账号。确认实际 API 项目、模型 ID、香港出网可用性、面向多用户的商用范围、速率和真实账单。易界负责服务端持钥、每用户额度和回执。 |
-| 工作流或需云存私有产物 | 香港 RDS MySQL 1 个、托管 Redis 兼容服务 1 个、香港私有 OSS 业务桶 1 个 | MySQL 和 Redis 随 Coze 开，版本与当前镜像核对。可从 MySQL 2 核 / 4 GB、Redis 1 GB 预发起测，生产按负载选择主备规格。私有 OSS 按实际用量，如媒体先需要云存放，可提前单独开桶。替换 MinIO 要验证 SDK、预签名、上传下载和过期。[工作流 Compose](../../../yijie-infra/compose/workflow-account.yml) · [OSS S3 兼容范围](https://help.aliyun.com/zh/oss/developer-reference/compatibility-with-amazon-s3) |
+| 持久化工作流或单独约定的私有产物云存储 | 香港 RDS MySQL 1 个、托管 Redis 兼容服务 1 个、香港私有 OSS 业务桶 1 个 | MySQL 和 Redis 随 Coze 开，版本与当前镜像核对。可从 MySQL 2 核 / 4 GB、Redis 1 GB 预发起测，生产按负载选择主备规格。私有 OSS 按实际用量，如媒体先需要云存放，可提前单独开桶。替换 MinIO 要验证 SDK、预签名、上传下载和过期。[工作流 Compose](../../../yijie-infra/compose/workflow-account.yml) · [OSS S3 兼容范围](https://help.aliyun.com/zh/oss/developer-reference/compatibility-with-amazon-s3) |
 | 独立功能 | 知识检索、现金收费、后台管理、全天候云调度 | 依产品范围分别设计。基础账号无需购买向量数据库。现有定时任务随用户 Mac 生命周期运行。知识库、云调度或现金充值上线各有独立验收。 |
 
 ### 只算托管计算的月费示例
@@ -101,7 +103,7 @@
 
 ## 五　代码和构建流水线要交付什么
 
-1. **固定要发行的版本。** 在项目中新建面向公网的 `production_hardened + public` 发布工作，复用本机已验证的业务规则。把账号、设备委派、模型流和费用归属的跨进程变更先落实到 `yijie-contracts`。固定 API、Host、Runtime、Desktop、Coze、连接器、技能与基础设施所用版本，记录可复现的源码提交、依赖、镜像或制品摘要和支持的旧客户端。对已有开发分支先完成评审和预发晋升。[契约治理](../dev/contract-first.md) · [版本晋升](../dev/branch-and-release.md)
+1. **固定要发行的版本。** 在项目中新建面向公网的 `production_hardened + public` 发布工作，复用本机已验证的业务规则。把账号、设备委派、模型流和费用归属的跨进程变更先落实到 `yijie-contracts`。固定 API、Host、Runtime、Desktop、工作流静态编辑器、连接器、技能与基础设施所用版本，记录可复现的源码提交、依赖、镜像或制品摘要和支持的旧客户端。对已有开发分支先完成评审和预发晋升。[契约治理](../dev/contract-first.md) · [版本晋升](../dev/branch-and-release.md)
 2. **为账号服务提供生产启动入口。** 复用个人开户、RBAC、任务受理、积分、审计等逻辑。为 Linux 容器接入内网 RDS、私有服务发现、就绪探针与正常退出。将生产配置和本机配置分开验证，保留本机限制。对公网逐条登记必需的路由，隔离旧 `/v1/tasks`、演练、迁移、结算与管理接口。API 从有效令牌和数据库成员关系核定用户、租户与每个资源的权限。[账号 API](../../../yijie-api/cmd/personal-local/main.go) · [通用 API 路由](../../../yijie-api/internal/app/app.go)
 3. **把正式身份和短信接通。** 生产版 Keycloak 镜像带易界短信插件和登录主题，配置独立 realm、签名密钥、生产主机名、私网短信端点与相互认证。桌面是公开客户端，系统浏览器走 OIDC 授权码和 PKCE S256，保留动态 `127.0.0.1` 回调、state、nonce、刷新轮换和注销。短期访问令牌留在原生内存，刷新凭据保存在系统钥匙串。API 校验 issuer、JWKS、算法、受众、有效期、客户端和短信认证声明。当前固定 audience 为 `https://api.yijie.ai`，这是令牌标识。实际域名归属单独核实，变更受众须同步契约和两端验证。Linux 短信适配器通过云凭据服务装配，保留发送意图去重、供应商反馈、月预算及单次验码。[身份决策](../adr/ADR-0012-authoritative-identity-tenant-and-permission-boundary.md) · [账号令牌校验](../../../yijie-api/internal/platform/authn/verifier.go)
 4. **给安装在陌生 Mac 上的 Host 一条可信的出站通道。** 推荐设备在本地生成私钥，登录后由云端登记账号及设备，按任务下发短期、可撤销的执行授权。由受认证的公网设备入口校验设备、租户、操作和有效期，再转到私网领取及结果服务。原有本机内部端口和签发 CA 留在其信任边界。关闭账户、退出设备、过期和撤权均应在服务端生效。沿用易界 Codex 的执行、审批和取消能力。[现行本机签发方式](../../../yijie-desktop/scripts/login-local.py) · [现行私有执行契约](../../../yijie-contracts/openapi/internal/personal-execution.yaml)
@@ -118,11 +120,11 @@
 | 顺序 | 操作 | 进入下一步的条件 |
 | --- | --- | --- |
 | 1 | 在云控制台创建环境、VPC、两个可用区的交换机、安全组、私有 ACR、日志和凭据存储。准备实际域名、证书、内网服务名和按需出网。 | 部署身份能拉取本环境镜像、读取本服务凭据。入口、出口、证书续期和费用责任人均明确。 |
-| 2 | 在 RDS 建账号库和身份库，创建迁移账号、运行账号。在启用工作流的环境创建 MySQL、Redis 及私有对象桶。设置连接池上限、备份和恢复保留期。 | 从同一私网的受限任务成功校验数据库证书并连通。备份策略已生效。 |
+| 2 | 在 RDS 建账号库和身份库，创建迁移账号、运行账号。选择持久化工作流扩展方案时，再创建 MySQL、Redis 及工作流私有对象桶。设置连接池上限、备份和恢复保留期。 | 从同一私网的受限任务成功校验数据库证书并连通。备份策略已生效。 |
 | 3 | 由 CI 从固定版本构建，推送 API、SMS、带插件的 Keycloak、模型接入及所选功能的镜像。记录每个固定版本对应的 digest。 | 预发能拉取指定版本，制品清单中没有开发机路径、运营 Key 或开发 CA 私钥。 |
 | 4 | 已有数据先建立并核实升级前恢复点。通过受限的一次性任务先执行公共 PostgreSQL 迁移，再执行个人账号迁移，核对 `personal_schema_version`。Keycloak 用其受支持的初始化/升级机制维护身份表。启用 Coze 时另跑对应的 MySQL schema 迁移，核对对象桶。每个目标库同一时刻只允许一个发布任务迁移。 | 两组业务表版本与镜像匹配。Go 的通用迁移入口只覆盖其中一部分。为新建库保留初始备份，让应用启动时检查版本。[个人库迁移实现](../../../yijie-api/internal/modules/personal/database.go) · [SAE 任务模板](https://help.aliyun.com/zh/sae/job-template-management-2-0) |
 | 5 | 在 **SAE → 创建应用 → 镜像部署**，选择命名空间、VPC、交换机和固定 ACR 版本。逐服务设置启动命令、监听端口、凭据引用、实例数、资源、健康检查、日志和优雅下线时间。先启动私网短信服务。准备好生产优化镜像后，用 `/opt/keycloak/bin/kc.sh start --optimized` 启动身份服务。配置 realm、桌面客户端、短信认证流程，以及登录域的 DNS、ALB 证书和受限路由。 | Keycloak 内网探针就绪，通过登录域名读到与客户端配置一致的发行方和公钥信息。自定义短信插件通过私网调用适配器。[SAE 部署入口](https://help.aliyun.com/zh/sae/use-images-to-deploy-applications-in-the-sae-console) · [Keycloak 生产镜像与启动](https://www.keycloak.org/server/containers) |
-| 6 | 启动账号 API 和其中的设备登记入口，先从私网确认就绪。模型、Coze 和网页检索的应用分别在对应阶段启动。 | 账号 API 可访问两组业务表并校验发行方。已启用的后续服务可访问供应商或自己的私网依赖。 |
+| 6 | 启动账号 API 和其中的设备登记入口，先从私网确认就绪。百人公测由账号 API 提供静态画布资源，模型和网页检索应用在对应阶段启动。持久化工作流扩展方案另行启动 Coze 引擎。 | 账号 API 可访问两组业务表并校验发行方。已启用的后续服务可访问供应商或自己的私网依赖。 |
 | 7 | 将业务 API 加入香港 ALB 的 443 路由，配置对应 DNS。身份域放行所需 OIDC、登录动作与主题资源。API 域仅放行公共契约，内部结算、短信、管理和探针走私网。设置请求体大小与超时，实际验证 TLS 和流式响应。 | 从外网能打开预发域名，系统信任证书。登录阶段先验真实登录。开模型后再验首段、增量输出、取消与终态。[ALB 路由](https://help.aliyun.com/zh/sae/set-routing-rules-for-an-application-alb) · [Keycloak 反向代理](https://www.keycloak.org/server/reverseproxy) |
 | 8 | 在预发安装包中写入预发公开配置，由干净的 Mac 执行第八节的用户流程。完成数据库恢复、版本回退和费用核对。将同一发行基线晋升到生产，先开放指定灰度账号，最后切换官网下载和稳定更新渠道。 | 发布记录包含镜像摘要、数据库版本、DMG 摘要、验收结果及回退目标。首批生产用户实际完成任务并对账后扩大范围。 |
 
@@ -175,7 +177,7 @@ test "$dmg_status" = 200
 
 ## 九　预算与上线后的值守
 
-- **固定或持续成本**按选定地域估算 SAE 常驻计算、RDS 高可用与备份、ALB、NAT/EIP、镜像仓库、凭据服务、监控日志、域名和 Apple 开发者会员。预发也应单独计入。开启工作流后把 MySQL、Redis 和对象存储算入。[阿里云价格计算器](https://www.aliyun.com/price/product)
+- **固定或持续成本**按选定地域估算 SAE 常驻计算、RDS 高可用与备份、ALB、NAT/EIP、镜像仓库、凭据服务、监控日志、域名和 Apple 开发者会员。预发也应单独计入。选用持久化工作流扩展方案时，再计入 MySQL、Redis 和工作流对象存储费用。[阿里云价格计算器](https://www.aliyun.com/price/product)
 - **用量成本**按短信条数、模型输入和输出 token、图片张数、视频时长、检索次数、第三方 API、日志写入量、下载流量计。举例，100 个日活用户、每人每天 5 个任务、30 天约为 15,000 个任务。乘以实测的平均每任务成本，即可估算任务费用。下载流量用安装包和更新包大小分别乘以下载次数估算。产品积分和供应商人民币账单分开核算。
 - **费用上限在服务端执行。** 给短信、文本和媒体分别设日/月预算、账号配额、并发上限及余额不足时的提示。设置异常增长告警，验证达到内部预算时能停止新付费请求并查询已有任务。每天对比供应商与积分账本，定期复核赠额和退款。
 - **恢复目标要实测。** 按可接受的最长数据缺口和停机时长设定 RPO、RTO。例如先以数据缺口不超过 15 分钟、核心服务 2 小时内恢复作为演练目标，再根据实测调整。每次大版本升级前验证一次恢复，定期核对数据库备份、证书、签名密钥、模型合同、短信余额、云账单和紧急联系人。
