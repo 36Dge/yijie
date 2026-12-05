@@ -1,0 +1,39 @@
+./scripts/test-fork-management.sh
+Python script syntax is valid.
+test_active_approval_manifest_matches_stable_sandbox_provenance (__main__.AgentHostContractsCompatibilityTests.test_active_approval_manifest_matches_stable_sandbox_provenance) ... ok
+test_active_approval_manifest_rejects_missing_or_widened_sandbox_provenance (__main__.AgentHostContractsCompatibilityTests.test_active_approval_manifest_rejects_missing_or_widened_sandbox_provenance) ... ok
+test_existing_sibling_without_manifest_fails (__main__.AgentHostContractsCompatibilityTests.test_existing_sibling_without_manifest_fails) ... ok
+test_expected_projection_is_exactly_contracts_v070 (__main__.AgentHostContractsCompatibilityTests.test_expected_projection_is_exactly_contracts_v070) ... ok
+test_missing_sibling_is_an_explicit_non_blocking_skip (__main__.AgentHostContractsCompatibilityTests.test_missing_sibling_is_an_explicit_non_blocking_skip) ... ok
+test_projected_method_and_notification_sets_are_exact (__main__.AgentHostContractsCompatibilityTests.test_projected_method_and_notification_sets_are_exact) ... ok
+test_projected_notification_must_exist_in_generated_schema (__main__.AgentHostContractsCompatibilityTests.test_projected_notification_must_exist_in_generated_schema) ... ok
+test_projected_protocol_member_must_exist_in_generated_schema (__main__.AgentHostContractsCompatibilityTests.test_projected_protocol_member_must_exist_in_generated_schema) ... ok
+test_runtime_artifact_is_checked_against_the_same_schema_facts (__main__.AgentHostContractsCompatibilityTests.test_runtime_artifact_is_checked_against_the_same_schema_facts) ... ok
+test_runtime_identity_mismatches_fail (__main__.AgentHostContractsCompatibilityTests.test_runtime_identity_mismatches_fail) ... ok
+test_valid_manifest_matches_source_schemas_and_runtime_artifact (__main__.AgentHostContractsCompatibilityTests.test_valid_manifest_matches_source_schemas_and_runtime_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.032s
+
+OK
+test_failure_requests_normal_shutdown_with_stdin_eof (__main__.AppServerSmokeSafetyTests.test_failure_requests_normal_shutdown_with_stdin_eof) ... ok
+test_shutdown_timeout_reports_without_reading_live_stderr (__main__.AppServerSmokeSafetyTests.test_shutdown_timeout_reports_without_reading_live_stderr) ... ok
+test_smoke_harness_contains_no_process_signal_calls (__main__.AppServerSmokeSafetyTests.test_smoke_harness_contains_no_process_signal_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+test_accepts_only_the_exact_ordered_feat126_feat136_feat137_patch_set (__main__.RuntimeManifestPatchSetTests.test_accepts_only_the_exact_ordered_feat126_feat136_feat137_patch_set) ... ok
+test_rejects_missing_extra_or_renamed_patch (__main__.RuntimeManifestPatchSetTests.test_rejects_missing_extra_or_renamed_patch) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK
+Verified zero-patch source against rust-v0.144.6 (5d1fbf26c43abc65a203928b2e31561cb039e06d).
+Applied 4 Yijie Runtime patch(es) to temporary workspace.
+Verified four frozen patches, their historical checker, and exclusion of the retired patches from the daily Runtime.
+Host passed TestFEAT137RetirementKeepsV4V5AndRejectsApprovalActivation.
+FEAT-137 permanent retirement authority verified: 4d3f967938dde1c86ca34003a0a5628717f96262; acceptance remains NOT PASSED
+Fork-management metadata and scripts are valid.
